@@ -1,0 +1,31 @@
+#pragma code_page(65001)
+#include <winver.h>
+#include "app/resources.h"
+#include "core/version.h"
+
+IDI_APP ICON "vicemenu.ico"
+PACKAGE_INDEX RCDATA "package.txt"
+#include "package.rc"
+
+VS_VERSION_INFO VERSIONINFO
+FILEOS VOS_NT_WINDOWS32
+FILETYPE VFT_APP
+BEGIN
+  BLOCK "StringFileInfo"
+  BEGIN
+    BLOCK "040904B0"
+    BEGIN
+      VALUE "CompanyName", "Nicknrss"
+      VALUE "FileDescription", "VIceMenu"
+      VALUE "FileVersion", VICEMENU_VERSION
+      VALUE "LegalCopyright", "GPL-3.0"
+      VALUE "OriginalFilename", "VIceMenu.exe"
+      VALUE "ProductName", "VIceMenu"
+      VALUE "ProductVersion", VICEMENU_VERSION
+    END
+  END
+  BLOCK "VarFileInfo"
+  BEGIN
+    VALUE "Translation", 0x409, 1200
+  END
+END
