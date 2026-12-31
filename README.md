@@ -39,6 +39,12 @@ VIceMenu is a plugin for [ViceHook](https://github.com/0x000NULL/vicehook). The 
 
 It will also come inside VIceStation. On its own, it is a single `VIceMenu.exe` that turns the menu on or off in a port's folder.
 
+## From the same author
+
+- **[VIceStation](https://github.com/Nicknrss/VIceStation):** installs, tunes and starts the PC ports.
+- **[VIceTubeRadio](https://github.com/Nicknrss/VIceTubeRadio):** YouTube Music as a station on the game's radio, with your phone as the remote. Early version.
+- **[VIce Codex](https://github.com/Nicknrss/vice-codex):** the 100% guide that reads your save. In development.
+
 ## Building
 
 Visual Studio 2022 Build Tools with C++ and CMake, then `.\build.ps1`. It compiles everything and runs the tests, which don't need the game.
