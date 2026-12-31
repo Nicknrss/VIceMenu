@@ -162,6 +162,8 @@ void App::resetOptions() {
     settings.spawnInside = fresh.spawnInside;
     settings.spawnReplace = fresh.spawnReplace;
     settings.spawnClean = fresh.spawnClean;
+    settings.teleportAbove = fresh.teleportAbove;
+    save("vm.teleport_above", "0");
     save("vm.size", std::to_string(fresh.size));
     save("vm.side", "left");
     save("vm.theme", fresh.theme);
@@ -320,6 +322,7 @@ void App::work() {
         if (character.changed() && hookExtras().holdGameSaves) hookExtras().holdGameSaves(2000);
     }
     people.tick(seconds());
+    teleport.above = static_cast<float>(settings.teleportAbove);
     jobs.run();
 }
 
@@ -327,7 +330,11 @@ void App::sustain() {
     effects_.tick(settings.cheats, seconds(), character.changed());
     settings.cheats.wantedOnce = -1;
     vehicles.watch(seconds());
-    profile.tick();
+    profile.tick(seconds());
+    if (teleport.fell()) jobs.start([this] {
+        log("teleport: went through the ground, putting back on top");
+        tellTeleport(*this, teleport.rescue());
+    });
 }
 
 void App::empower() {

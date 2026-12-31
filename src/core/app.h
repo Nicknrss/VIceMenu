@@ -50,6 +50,7 @@ public:
     std::vector<Mark> favorites, recent;
     std::string query;  // o que foi digitado na busca
     int moneyPick = 2, weatherPick = 0;
+    int profilePick[2] = {};  // o perfil escolhido na lista, antes do Enter
     bool savePlaces();
     void saveSets();       // garage.ini e loadouts.ini
     void saveFavorites();

@@ -179,13 +179,15 @@ void Menu::change(Item& item, int direction, int repeat) {
 
 void Menu::accept(Item& item) {
     switch (item.kind) {
+        case ItemKind::List:
+            if (!item.run) return change(item, 1, 0);
+            [[fallthrough]];
         case ItemKind::Action: {
             const std::function<void()> run = item.run;  // a ação pode trocar de página e destruir o item
             run();
             break;
         }
-        case ItemKind::Toggle:
-        case ItemKind::List: change(item, 1, 0); break;
+        case ItemKind::Toggle: change(item, 1, 0); break;
         case ItemKind::Link: {
             const std::string target = item.target;  // o item deixa de existir quando a página troca
             rememberCursor();

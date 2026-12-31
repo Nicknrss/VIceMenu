@@ -18,7 +18,7 @@ struct Item {
     ItemKind kind = ItemKind::Action;
     std::string label, help;
 
-    std::function<void()> run;                       // Action
+    std::function<void()> run;                       // Action; numa List, o Enter faz isto em vez de passar à próxima
     std::function<bool()> isOn;                      // Toggle
     std::function<void(bool)> setOn;
     std::vector<std::string> options;                // List

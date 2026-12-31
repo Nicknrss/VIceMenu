@@ -20,10 +20,11 @@ struct Settings {
     std::string theme = "sunset";
     bool animations = true;
     bool spawnInside = true, spawnReplace = true, spawnClean = true;
+    int teleportAbove = 0;  // metros acima da superfície
     bool shareLive = false;  // a posição, num arquivo deste PC, para o VIce Codex
     Cheats cheats;
 
-    static constexpr int kMinSize = 80, kMaxSize = 130;
+    static constexpr int kMinSize = 80, kMaxSize = 130, kMaxAbove = 100;
     // Um valor ausente ou inválido fica no padrão.
     static Settings read(const IniFile& ini);
 };

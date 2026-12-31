@@ -36,6 +36,8 @@ std::map<uint64_t, uint64_t> g_breaks;
 int g_wanted, g_maxWanted = 5, g_trackersOff, g_weapons;
 bool g_invincible, g_waypoint;
 Vector3 g_place;
+ULONGLONG g_groundAt;
+bool g_noGround;
 int64_t g_wallet = 150;
 std::map<uint64_t, std::vector<uint32_t>> g_parts;
 std::map<uint64_t, bool> g_objects;
@@ -109,7 +111,13 @@ VH_API uint64_t* nativeCall() {
         case 0x3C0878C4D64CF2F8ull: answer(Vector3{500, 600, 0}); break;                 // _GET_WAYPOINT_COORDS
         case 0xF9F5FD94F97BC258ull: memcpy(&g_place, &g_args[2], sizeof(g_place)); break;  // SET_ENTITY_COORDS
         case 0xAD4630A3414E9FF6ull: g_result[0] = 1; break;                              // HAS_COLLISION_LOADED_AROUND_ENTITY
-        case 0x9CE61954D5D63565ull: *reinterpret_cast<float*>(g_args[2]) = 42; g_result[0] = 1; break;  // altura do chão
+        case 0x9CE61954D5D63565ull:  // altura do chão: como no jogo, só responde de perto, e o prédio aparece depois da rua
+            if (g_place.z > 200 || g_noGround) break;
+            if (!g_groundAt) g_groundAt = GetTickCount64();
+            *reinterpret_cast<float*>(g_args[2]) = GetTickCount64() - g_groundAt > 100 ? 42.f : 5.f;
+            g_result[0] = 1;
+            break;
+        case 0x6C660BB25792A0F9ull: answer(g_place); break;  // GET_ENTITY_COORDS
         case 0x6DEF2C9A2589560Cull: g_result[0] = found != g_world.end() ? found->second.model : 0; break;  // GET_ENTITY_MODEL
         case 0xD225B15A307E896Eull: g_result[0] = found != g_world.end() && found->second.ped; break;  // IS_ENTITY_A_PED
         case 0x44C88ED01F49E127ull: g_seat = 0; break;                                  // sair do veículo
@@ -279,6 +287,9 @@ extern "C" __declspec(dllexport) void simSet(int what, int value) {
     if (what == kSimWorn) g_worn.resize(value);
     if (what == kSimWaypoint) g_waypoint = value != 0;
     if (what == kSimStars) g_wanted = value;
+    if (what == kSimHeight) g_place.z = static_cast<float>(value);
+    if (what == kSimNoGround) g_noGround = value != 0;
+    if (what == kSimBreaksJason) g_breaks[0x257e5bac] = value;
     if (what == kSimShooting) g_shooting = value != 0;
     if (what == kSimHonorJason) g_honor[0x257e5bac] = static_cast<float>(value);
 }
@@ -287,6 +298,7 @@ extern "C" __declspec(dllexport) int simGet(int what) {
         case kSimStars: return g_wanted;
         case kSimMaxStars: return g_maxWanted;
         case kSimHonorJason: return static_cast<int>(g_honor[0x257e5bac]);
+        case kSimBreaksJason: return static_cast<int>(g_breaks[0x257e5bac]);
         case kSimHonorLucia: return static_cast<int>(g_honor[0x2fe5af54]);
         case kSimInvincible: return g_invincible;
         case kSimWallet: return static_cast<int>(g_wallet);

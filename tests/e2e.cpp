@@ -306,24 +306,31 @@ int wmain(int argc, wchar_t** argv) {
     shot(L"e2e-dinheiro.png");
     tap(VK_BACK);
 
-    // Honra: a do Jason presa não mexe na da Lucia
+    // Honra: escolher não muda nada; o Enter muda na hora, e só a do Jason
     enter("El perfil criminal de Jason");
-    for (int i = 0; i < 4; i++) tap(VK_RIGHT);
-    CHECK_EQ(get(kSimHonorJason), -85);
-    set(kSimHonorJason, 3);
-    run(50);
-    CHECK_EQ(get(kSimHonorJason), -85);
-    CHECK_EQ(get(kSimHonorLucia), 0);
-    shot(L"e2e-honra.png");
-    tap(VK_DOWN);
-    tap(VK_RIGHT);  // a nota solta o nível
-    run(50);
-    CHECK_EQ(get(kSimHonorJason), -84);
-    tap(VK_DOWN);
-    tap(VK_DOWN);
+    set(kSimBreaksJason, 3);
+    to("Perfil");
+    tap(VK_LEFT);  // de Profissional para Irrecuperável, dando a volta
     tap(VK_LEFT);
-    CHECK_EQ(get(kSimHonorLucia), -1);
+    CHECK_EQ(get(kSimHonorJason), 0);
+    tap(VK_RETURN);
+    CHECK_EQ(get(kSimHonorJason), -85);
+    CHECK_EQ(get(kSimBreaksJason), 0);
+    CHECK(hasText("Jason: Psicópata (-85)"));
+    CHECK_EQ(get(kSimHonorLucia), 0);
+    use("Bloquear el perfil");
+    set(kSimHonorJason, 3);
+    run(1200);
+    CHECK_EQ(get(kSimHonorJason), -85);
+    shot(L"e2e-honra.png");
+    tap(VK_UP);
+    tap(VK_RIGHT);  // com a trava, a nota nova passa a ser a travada
+    run(1200);
     CHECK_EQ(get(kSimHonorJason), -84);
+    use("Bloquear el perfil");
+    set(kSimHonorJason, 3);
+    run(1200);
+    CHECK_EQ(get(kSimHonorJason), 3);
     tap(VK_BACK);
 
     enter("Todas las armas");
@@ -339,8 +346,22 @@ int wmain(int argc, wchar_t** argv) {
     CHECK(hasText("Marca primero un lugar"));
     set(kSimWaypoint, 1);
     tap(VK_RETURN);
-    run(300);
+    run(900);
+    CHECK_EQ(get(kSimHeight), 43);  // no telhado (42), e não na rua (5)
+    set(kSimHeight, -20);  // atravessou: volta para cima
+    run(900);
     CHECK_EQ(get(kSimHeight), 43);
+    to("Llegar más arriba");
+    for (int i = 0; i < 5; i++) tap(VK_RIGHT);
+    use("Ir al lugar marcado");
+    run(900);
+    CHECK_EQ(get(kSimHeight), 48);
+    set(kSimNoGround, 1);  // fora do mapa: de volta a onde estava
+    tap(VK_RETURN);
+    run(13500);
+    CHECK_EQ(get(kSimHeight), 48);
+    CHECK(hasText("No había suelo"));
+    set(kSimNoGround, 0);
     moveTo("Sirve para pasar una puerta");
     use("Guardar este lugar");
     CHECK(hasText("Lugar 1 guardado."));

@@ -37,16 +37,38 @@ void pay(App& app, Account account, int64_t amount) {
     });
 }
 
+std::vector<std::string> tierNames() {
+    return {tr("profile.professional", "Professional"), tr("profile.hardened", "Hardened"), tr("profile.violent", "Violent"),
+            tr("profile.psycho", "Psycho"), tr("profile.irredeemable", "Irredeemable")};
+}
+
+std::string profileNow(App& app, Lead who) {
+    return tierNames()[static_cast<size_t>(app.profile.shown(who))] + " (" + std::to_string(std::lround(app.profile.score(who))) + ")";
+}
+
 void leadProfile(App& app, Page& page, Lead who, const char* name) {
+    int& pick = app.profilePick[static_cast<int>(who)];
+    pick = static_cast<int>(app.profile.shown(who));
     page.header(name);
-    page.list(tr("profile.hold", "Keep the profile at"), tr("profile.hold.help", "Whatever you do, the profile stays at this level. \"The game decides\" lets go of it."),
-              {tr("profile.game", "The game decides"), tr("profile.professional", "Professional"), tr("profile.hardened", "Hardened"),
-               tr("profile.violent", "Violent"), tr("profile.psycho", "Psycho"), tr("profile.irredeemable", "Irredeemable")},
-              [&app, who] { return static_cast<int>(app.profile.held(who)); },
-              [&app, who](int index) { app.profile.hold(who, static_cast<Tier>(index)); });
-    page.number(tr("profile.score", "Honor"), tr("profile.score.help", "From -100, the worst, to 4, the best. It changes once, and the game goes on from there."),
+    page.info(tr("profile.now", "Now"), {}, tr("profile.now.help", "The profile and the honor the game has at this moment."));
+    page.items.back().live = [&app, who] { return profileNow(app, who); };
+    page.list(tr("profile.pick", "Profile"), tr("profile.pick.help", "Choose with left and right, then press Enter or A. It changes at once."), tierNames(),
+              [&pick] { return pick; }, [&pick](int index) { pick = index; });
+    page.items.back().run = [&app, &pick, who, name] {
+        const bool done = app.profile.set(who, static_cast<Tier>(pick));
+        log(std::string("profile: ") + name + " to " + std::to_string(pick) + (done ? ", done" : ", refused"));
+        app.notices.push(done ? NoticeKind::Done : NoticeKind::Error,
+                         std::string(name) + ": " + (done ? profileNow(app, who) : tr("profile.refused", "the game didn't accept the change.")));
+        app.menu.refresh();
+    };
+    page.number(tr("profile.score", "Honor"), tr("profile.score.help", "From -100, the worst, to 10, the best. It changes at once."),
                 Profile::kMinScore, Profile::kMaxScore, 1, [&app, who] { return std::round(app.profile.score(who)); },
-                [&app, who](double value) { app.profile.setScore(who, static_cast<float>(value)); });
+                [&app, &pick, who](double value) {
+                    app.profile.setScore(who, static_cast<float>(value));
+                    pick = static_cast<int>(app.profile.shown(who));
+                });
+    page.toggle(tr("profile.lock", "Lock the profile"), tr("profile.lock.help", "Whatever you do, profile and honor stay as they are now."),
+                [&app, who] { return app.profile.locked(who); }, [&app, who](bool on) { app.profile.lock(who, on); });
 }
 
 }  // namespace

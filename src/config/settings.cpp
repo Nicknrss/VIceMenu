@@ -19,6 +19,11 @@ Settings Settings::read(const IniFile& ini) {
         const auto parsed = std::from_chars(v->data(), v->data() + v->size(), size);
         if (parsed.ec == std::errc()) out.size = std::clamp(size, kMinSize, kMaxSize);
     }
+    if (const auto v = ini.get("vm.teleport_above")) {
+        int metres = 0;
+        const auto parsed = std::from_chars(v->data(), v->data() + v->size(), metres);
+        if (parsed.ec == std::errc()) out.teleportAbove = std::clamp(metres, 0, kMaxAbove);
+    }
     if (const auto v = ini.get("vm.side")) out.rightSide = lower(*v) == "right";
     if (const auto v = ini.get("vm.theme")) out.theme = lower(*v);
     if (const auto v = ini.get("vm.animations")) out.animations = *v != "0";

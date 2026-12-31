@@ -48,6 +48,14 @@ void defineTeleportPages(App& app) {
     app.menu.define("teleport", {[] { return tr("teleport.title", "Teleport"); }, [&app](Page& page) {
         page.action(tr("teleport.waypoint", "To the marked place"), tr("teleport.waypoint.help", "Goes to the place you marked on the map. Your vehicle comes along."),
                     [&app] { app.jobs.start([&app] { tellTeleport(app, app.teleport.toWaypoint()); }); });
+        page.number(tr("teleport.above", "Arrive higher up"),
+                    tr("teleport.above.help", "Metres above the roof, road or water at the marked place or a listed one. You fall from there: 0 lands you standing."),
+                    0, Settings::kMaxAbove, 1, [&app] { return app.settings.teleportAbove; },
+                    [&app](double value) {
+                        app.settings.teleportAbove = static_cast<int>(value);
+                        app.save("vm.teleport_above", std::to_string(app.settings.teleportAbove));
+                    },
+                    [](double value) { return std::to_string(static_cast<int>(value)) + " m"; });
         page.action(tr("teleport.back", "Back to where I was"), {}, [&app] { app.jobs.start([&app] { tellTeleport(app, app.teleport.back()); }); });
         page.action(tr("teleport.forward", "10 metres ahead"), tr("teleport.forward.help", "Good for getting past a door or a fence."),
                     [&app] { app.jobs.start([&app] { tellTeleport(app, app.teleport.forward(10)); }); });

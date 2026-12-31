@@ -1,5 +1,5 @@
 // As quatro natives e as faixas da nota vêm do Honor Editor, de noburu (MIT, https://github.com/noburuboer/gta6-honor-editor),
-// que as conferiu no jogo 1.0.2.1. A nota vai de -100 a 4; com 3 pontos de ruptura, o perfil é irrecuperável.
+// que as conferiu no jogo 1.0.2.1. A nota vai de -100 a 10; com 3 pontos de ruptura, o perfil é irrecuperável.
 #include "game/profile.h"
 
 #include <cmath>
@@ -11,8 +11,8 @@ namespace vicemenu {
 
 namespace {
 
-struct Level { float score; int breaks; };
-constexpr Level kLevels[] = {{0, 0}, {4, 0}, {-25, 0}, {-55, 0}, {-85, 0}, {-100, 3}};
+constexpr int kBroken = 3;  // pontos de ruptura do irrecuperável
+constexpr float kScores[] = {0, -25, -55, -85};
 
 Hash id(Lead who) { return joaat(who == Lead::Jason ? "jason" : "lucia"); }
 float readScore(Hash who) { return vh::invoke<float>(0xDBC5FD94E329B1B7ull, who); }
@@ -27,34 +27,41 @@ float Profile::score(Lead who) const {
     return std::isfinite(now) ? now : 0;
 }
 
-void Profile::setScore(Lead who, float score) {
-    held_[static_cast<int>(who)] = Tier::Game;
-    if (readBreaks(id(who)) >= 3) writeBreaks(id(who), 0);  // senão a nota nova não apareceria
-    writeScore(id(who), score);
-}
-
 Tier Profile::shown(Lead who) const {
-    if (readBreaks(id(who)) >= 3) return Tier::Irredeemable;
+    if (readBreaks(id(who)) >= kBroken) return Tier::Irredeemable;
     const float now = score(who);
-    return now >= -10 ? Tier::Professional : now >= -40 ? Tier::Hardened : now >= -70 ? Tier::Violent : Tier::Psycho;
+    return now > -11 ? Tier::Professional : now > -41 ? Tier::Hardened : now > -71 ? Tier::Violent : Tier::Psycho;
 }
 
-void Profile::hold(Lead who, Tier tier) {
-    held_[static_cast<int>(who)] = tier;
-    write(who);
+bool Profile::set(Lead who, Tier tier) {
+    if (tier == Tier::Irredeemable) {
+        writeBreaks(id(who), kBroken);
+    } else {
+        // Primeiro a ruptura: enquanto ela vale, o jogo não mostra a nota nova.
+        if (readBreaks(id(who)) != 0) writeBreaks(id(who), 0);
+        writeScore(id(who), kScores[static_cast<int>(tier)]);
+    }
+    if (locked(who)) lock(who, true);
+    return shown(who) == tier;
 }
 
-void Profile::write(Lead who) const {
-    const Tier tier = held(who);
-    if (tier == Tier::Game) return;
-    const Level& level = kLevels[static_cast<int>(tier)];
-    if (std::fabs(readScore(id(who)) - level.score) > 0.001f) writeScore(id(who), level.score);
-    if (readBreaks(id(who)) != level.breaks) writeBreaks(id(who), level.breaks);
+void Profile::setScore(Lead who, float score) {
+    if (readBreaks(id(who)) >= kBroken) writeBreaks(id(who), 0);
+    writeScore(id(who), score);
+    if (locked(who)) lock(who, true);
 }
 
-void Profile::tick() {
-    write(Lead::Jason);
-    write(Lead::Lucia);
+void Profile::lock(Lead who, bool on) { locks_[static_cast<int>(who)] = {on, score(who), readBreaks(id(who))}; }
+
+void Profile::tick(double now) {
+    if (now < checkAt_) return;
+    checkAt_ = now + 1;
+    for (const Lead who : {Lead::Jason, Lead::Lucia}) {
+        const Lock& kept = locks_[static_cast<int>(who)];
+        if (!kept.on) continue;
+        if (readBreaks(id(who)) != kept.breaks) writeBreaks(id(who), kept.breaks);
+        if (std::fabs(score(who) - kept.score) >= 0.5f) writeScore(id(who), kept.score);
+    }
 }
 
 }  // namespace vicemenu

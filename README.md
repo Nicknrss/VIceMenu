@@ -4,7 +4,7 @@
 
 The in-game menu of [VIceStation](https://github.com/Nicknrss/VIceStation): one menu, the same in every port. Story mode only.
 
-**Status:** early version. It passes its tests against a simulated ViceHook, but version 0.2.0 **has not been tried in the game yet**. Back up your saves first.
+**Status:** early version. It passes its tests against a simulated ViceHook, but the new teleport and honor of version 0.5.0 **have not been tried in the game yet**. Back up your saves first.
 
 ## A look at it
 
@@ -19,7 +19,8 @@ The in-game menu of [VIceStation](https://github.com/Nicknrss/VIceStation): one 
 ## What it does
 
 - **Player and police:** invincible, health, stamina, speed, super jump, super punch, force field; lose, choose or lock the wanted level.
-- **Honor:** Jason's and Lucia's criminal profile, each on its own.
+- **Honor:** Jason's and Lucia's criminal profile, each on its own, changed at once and with a lock.
+- **Teleport:** lands on top of whatever is there, be it a roof, a road or water, or as many metres above it as you choose.
 - **Money and weapons:** wallet, stash, bank, 73 weapons, saved sets and nine weapon modes.
 - **Vehicles:** 280 models with no tracker on them, a workshop with paint, wheels and nearly 4,000 body parts, tuning, plates, autopilot and saved vehicles.
 - **Characters and looks:** Niko Bellic (the credits' "Hitman"), Brian, Vicki and about 300 others, saved looks and more than 4,000 clothes. Go back to your own character before you save: a save made as someone else can load with the wrong lead.
