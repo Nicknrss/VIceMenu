@@ -1,7 +1,5 @@
 ﻿# Compila o VIceMenu e roda os testes. Precisa do Visual Studio 2022 Build Tools com C++ e CMake.
 #   .\build.ps1            compila e testa
-#   .\build.ps1 -Preview   também gera as imagens do visual em build\preview
-param([switch]$Preview)
 $ErrorActionPreference = 'Stop'
 $root = $PSScriptRoot
 $build = Join-Path $root 'build'
@@ -21,4 +19,4 @@ if ($LASTEXITCODE) { throw 'O CMake falhou.' }
 if ($LASTEXITCODE) { throw 'A compilação falhou.' }
 & "$cmake\ctest.exe" --test-dir $build --output-on-failure -j 3
 if ($LASTEXITCODE) { throw 'Os testes falharam.' }
-if ($Preview) { & "$build\preview.exe" "$build\preview" "$root\data\VIceMenu\images\header.png" }
+

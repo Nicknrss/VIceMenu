@@ -26,12 +26,6 @@ HWND findGameWindow() {
     return best.window;
 }
 
-std::filesystem::path modulePath(HMODULE module) {
-    std::wstring path(1024, L'\0');
-    path.resize(GetModuleFileNameW(module, path.data(), static_cast<DWORD>(path.size())));
-    return path;
-}
-
 }  // namespace
 
 HookCanvas::HookCanvas(const std::filesystem::path& dataDir) {
@@ -68,13 +62,5 @@ bool HookCanvas::picture(Picture picture, float x, float y, float w, float h, fl
     drawImage(texture, x / width_, y / height_, w / width_, h / height_, opacity);
     return true;
 }
-
-std::filesystem::path dataDirectory() { return modulePath(GetModuleHandleW(L"ViceHook.dll")).parent_path() / L"VIceMenu"; }
-
-std::string gameExeName() { return narrow(modulePath(nullptr).filename().wstring()); }
-
-void blockGameControls() { blockGameInput(VH_BLOCK_KEYBOARD | VH_BLOCK_PAD_NAV); }
-
-void log(const std::string& line) { logLine(("[VIceMenu] " + line).c_str()); }
 
 }  // namespace vicemenu

@@ -2,13 +2,13 @@
 
 ## O objetivo
 
-Um menu exclusivo do VIceStation, com código próprio, que substitui o atual em todos os ports. O atual é uma versão modificada do Bogdy Menu; o novo cobre o que ele faz, com o nosso visual. Só o teleporte e a honra são adaptados dele, com crédito.
+O menu do VIceStation em todos os ports. Desde a 0.6.0 a base é o Bogdy Menu 1.0.0 da 3.7.1, com o nosso visual e as nossas integrações.
 
 Pedidos do usuário que valem aqui:
 
-- "Pegar todo o sistema do VIceMenu, que é baseado no Bogdy, e fazer o nosso, com código próprio", e depois substituir nos ports.
+- 2026-12-31: usar "baseado somente no código do Bogdy", o mais parecido possível, "só com a nossa identidade visual e com o que a gente tem de diferente", como o VIce Codex. Substitui o pedido anterior, de código todo próprio.
 - Repositório no GitHub só dele.
-- Crédito ao Bogdy Menu pelo teleporte e pela honra, que têm de funcionar como na 3.7.1 (2026-12-31; antes o pedido era não usar nem creditar).
+- Crédito só ao Bogdy Menu, como inspiração, nos nossos textos.
 - Sem Z-ROX.
 - Mudar um pouco as cores, "pouca coisa", mantendo a estética do GTA 6.
 
@@ -26,20 +26,16 @@ Ports do VIceStation: LARP City, Vodka Continued (NVIDIA e AMD), Clancy, VIctory
 - Entrada: `keyboardHandlerRegister` (teclado e controle) e `getPadState`. Com o menu aberto, chame `blockGameInput` a cada quadro. `getPadState` e `gameInView` podem faltar num ViceHook antigo: busque com `GetProcAddress`.
 - Criar veículo, pessoa ou objeto: `spawnVehicle`, `spawnPed`, `spawnObject`, com a chave de 64 bits do modelo.
 
-## Arquitetura proposta
+## Arquitetura
 
 | Parte | Função |
 |---|---|
-| `src/core` | entrada do plugin, laço, log, tempo |
-| `src/ui` | desenho, tema, animação, páginas e itens |
-| `src/input` | teclado, controle, atalho, repetição ao segurar |
-| `src/config` | leitura e gravação do `settings.ini` e do `vicestation.ini` |
-| `src/i18n` | textos por idioma |
-| `src/game` | funções do jogo por assunto, sem nada de interface |
-| `src/pages` | uma página por arquivo, só ligando interface e jogo |
-| `tests` | testes que rodam no PC sem o jogo: config, navegação, textos |
-
-A interface e a lógica de configuração não devem depender do ViceHook direto (use uma camada fina), para poderem ser testadas sem o jogo. Uma função que falha mostra um aviso e registra no log; nunca derruba o jogo.
+| `src/menu` | o menu do Bogdy: páginas, navegação, funções do jogo, idiomas, opções. `ENGINE.md` explica o motor. Nossas mudanças são marcadas com `VIceMenu:` |
+| `src/vice/look.*` | o nosso visual. `drawVice()` em `ui.cpp` junta o que a página aberta tem e entrega para desenhar. Os outros temas usam o desenho original |
+| `src/vice/codex.*` | guia do VIce Codex, posição ao vivo e "Chegar mais alto". `codex_data.inc` vem de `tools/make_codex.py` |
+| `src/ui`, `src/core`, `src/config`, `src/i18n`, `src/input` | desenho, arquivos e atalho, usados também pelo VIceMenu.exe e pelos testes |
+| `src/app` | o VIceMenu.exe |
+| `data/VIceMenu` | listas, `locales` (textos do menu), `lang` (textos do VIceMenu.exe), `images` |
 
 ## Visual
 

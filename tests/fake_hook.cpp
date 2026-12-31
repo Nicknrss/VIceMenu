@@ -190,6 +190,7 @@ VH_API BOOL worldToScreen(const Vector3*, float* x, float* y) { return *x = 0.6f
 VH_API BOOL gravitySet(HMODULE, float strength) { return g_gravity = strength, TRUE; }
 VH_API BOOL gravityReset(HMODULE) { return g_gravity = 9.8f, TRUE; }
 VH_API uint32_t holdGameSaves(DWORD) { return g_savesHeld++, 0; }
+VH_API BOOL gameInView() { return TRUE; }  // a janela do teste fica escondida, e o controle só vale com o jogo à vista
 VH_API BOOL keyIsDown(int vk) { return g_keys[vk]; }
 // Só um ViceHook mais novo que o do pacote tem estas três.
 VH_API int64_t moneyGet(int which) { return which == 0 ? g_wallet : 0; }
@@ -222,7 +223,7 @@ VH_API BOOL vehicleHandlingSet(Vehicle, uint32_t field, float value) {
 }
 VH_API void vehicleHandlingReset(Vehicle) { g_topSpeed = 100; }
 VH_API BOOL giveWeapon(Ped, uint32_t) { return g_weapons++, TRUE; }
-VH_API BOOL nativeExists(uint64_t id) { return id == 0x6FD083FFCF8D1155ull; }
+VH_API BOOL nativeExists(uint64_t id) { return id != 0; }
 VH_API void keyboardHandlerRegister(KeyboardHandler handler) { g_handlers.push_back(handler); }
 VH_API void keyboardHandlerUnregister(KeyboardHandler handler) {
     for (size_t i = g_handlers.size(); i-- > 0;)

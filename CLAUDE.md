@@ -1,6 +1,6 @@
 # VIceMenu: instruções para o Claude Code
 
-O VIceMenu é o menu dentro do jogo do VIceStation: um plugin C++ (`VIceMenu.asi`) que roda sobre o ViceHook em todos os ports. Este repositório é o menu **novo, com código próprio** e, no teleporte e na honra, partes adaptadas do Bogdy Menu, com crédito. Autor: Nicknrss.
+O VIceMenu é o menu dentro do jogo do VIceStation: um plugin C++ (`VIceMenu.asi`) que roda sobre o ViceHook em todos os ports. Desde a 0.6.0 ele é o **Bogdy Menu da 3.7.1 com o nosso visual e as nossas integrações**. Autor: Nicknrss.
 
 Responda sempre em português, com acentuação correta. Leia nesta ordem antes de programar:
 
@@ -11,8 +11,8 @@ Responda sempre em português, com acentuação correta. Leia nesta ordem antes 
 
 ## Regras que não mudam
 
-- **Bogdy Menu: pode consultar e adaptar, sempre com crédito** (decisão do usuário em 2026-12-31). Vale para o código de `N:\VIceStation\_native\bogdy-menu`, que é MIT e vem do Kerosene. Cada parte adaptada é dita no topo do arquivo, em "Sobre" e no README, e a licença vai no pacote (`third_party/bogdy-menu-LICENSE`). O visual, os textos, as listas e as imagens continuam nossos. Antes de usar uma parte que veio de outro projeto, confira a origem e a licença dela.
-- **O que é de terceiros e fica com crédito:** Bogdy Menu e Kerosene (MIT), ViceHook (MIT), MinHook dentro dele (BSD 2-Clause) e a NativeDB em `natives.h` (CC BY 4.0). Avisos em `third_party/vicehook`; vão junto no pacote.
+- **A base é o código do Bogdy, o mais parecido possível com o dele** (decisão do usuário em 2026-12-31). Fica em `src/menu`; cada mudança nossa ali é pequena e marcada com `VIceMenu:`. O que é nosso fica em `src/vice`: o visual, o guia do VIce Codex, a posição ao vivo e "Chegar mais alto". Não reescreva uma função que a base já tem.
+- **Crédito:** nos nossos textos, só "inspirado no Bogdy Menu, de ByBogdy, e usa o código dele", sem citar o projeto de que ele veio (decisão do usuário em 2026-12-31). O texto da licença MIT vai sem alteração, porque ela exige os avisos de autoria. `third_party/bogdy-menu-LICENSE` e `bogdy-menu-NOTICE.txt` vão no pacote, e os autores aparecem em Configurações > Sobre. Também ficam creditados ViceHook (MIT), MinHook (BSD 2-Clause), NativeDB (CC BY 4.0) e os lugares do VIce Codex (CC BY 4.0).
 - **Sem Z-ROX** e sem nada derivado dele.
 - **Só modo história.** Nada que toque no online.
 - Não extrair arquivos `.rpf` do jogo nem colocar arquivos do jogo no repositório.

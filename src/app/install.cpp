@@ -3,8 +3,8 @@
 #include <windows.h>
 
 #include "config/ini.h"
-#include "config/settings.h"
 #include "core/files.h"
+#include "input/shortcut.h"
 
 namespace vicemenu {
 
@@ -143,6 +143,10 @@ InstallResult turnOff(const Port& port, const Package& package) {
     return InstallResult::Ok;
 }
 
-std::string portPad(const Port& port) { return SettingsFile(port.modsDir / L"VIceMenu" / L"settings.ini").load().shortcut.text(); }
+std::string portPad(const Port& port) {
+    std::string text;
+    readFile(port.modsDir / L"VIceMenu" / L"settings.ini", text);
+    return Shortcut::parse(IniFile::parse(text).get("menu_pad").value_or("")).value_or(Shortcut{}).text();
+}
 
 }  // namespace vicemenu

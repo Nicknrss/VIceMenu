@@ -59,6 +59,7 @@ O VIceStation tem 14 idiomas e hoje manda ao menu: `pt-BR`, `en-US`, `es-MX`, `f
 - Os dados salvos pelo menu antigo estão na mesma pasta `VIceMenu`, noutro formato. O novo não pode falhar ao encontrá-los nem apagá-los.
 - No VIctory Bogdy o launcher guarda o `BogdyMenu.asi` do port como `.off`. Isso continua.
 - `native/vicemenu`, as licenças antigas e os créditos do README do VIceStation só saem quando o menu antigo sair de fato.
+- Desde a 0.6.0 o menu lê os mesmos arquivos do menu da 3.7.1 (`bookmarks.txt`, trajes, veículos salvos). Os lugares salvos na 0.5 (`places.ini`) passam uma vez para `bookmarks.txt`; os veículos e conjuntos de armas dela ficam no disco, mas não aparecem.
 - O menu novo precisa do ViceHook 0.38.1 (`third_party/vicehook/bin/ViceHook.dll`). O VIceStation deve instalar essa cópia; com a 0.3.x, dinheiro, armas, oficina, roupas e gravidade não funcionam.
 
 ## Posição ao vivo, para o VIce Codex

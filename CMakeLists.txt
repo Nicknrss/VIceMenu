@@ -10,7 +10,8 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 set(CMAKE_MSVC_RUNTIME_LIBRARY MultiThreaded)
 # /GT e threadSafeInit-: a fibra do script pode continuar em outra thread do jogo.
-add_compile_options(/W4 /WX /utf-8 /permissive- /EHsc /GT /Zc:threadSafeInit-)
+add_compile_options(/utf-8 /EHsc /GT /Zc:threadSafeInit-
+  "$<$<NOT:$<STREQUAL:$<TARGET_PROPERTY:NAME>,bogdy>>:/W4;/WX;/permissive->")  # o código do Bogdy compila com os avisos dele
 add_compile_definitions(UNICODE _UNICODE NOMINMAX WIN32_LEAN_AND_MEAN _CRT_SECURE_NO_WARNINGS)
 add_link_options(/Brepro)
 
@@ -21,27 +22,26 @@ add_custom_command(OUTPUT ${HOOK_LIB}
   DEPENDS ${HOOK}/ViceHook.def VERBATIM)
 add_custom_target(hook_lib DEPENDS ${HOOK_LIB})
 
-# Tudo o que não depende do ViceHook: o menu, os testes e o VIceMenu.exe usam a mesma biblioteca.
+# O que o menu, o VIceMenu.exe e os testes usam em comum. Não depende do ViceHook.
 add_library(core STATIC
-  src/core/files.cpp src/config/ini.cpp src/config/settings.cpp src/i18n/texts.cpp
-  src/game/models.cpp src/game/weapons.cpp src/game/places.cpp src/game/saved.cpp src/game/catalogs.cpp
-  src/remote/qr.cpp src/remote/server.cpp
-  src/input/shortcut.cpp src/input/input.cpp
-  src/ui/canvas.cpp src/ui/text_metrics.cpp src/ui/theme.cpp src/ui/menu.cpp src/ui/find.cpp src/ui/view.cpp)
+  src/core/files.cpp src/config/ini.cpp src/i18n/texts.cpp src/input/shortcut.cpp
+  src/ui/canvas.cpp src/ui/text_metrics.cpp src/ui/theme.cpp)
 target_include_directories(core PUBLIC src)
-target_link_libraries(core PUBLIC dwrite ws2_32 bcrypt)
+target_link_libraries(core PUBLIC dwrite)
 
-add_library(vicemenu MODULE
-  src/core/plugin.cpp src/core/app.cpp src/core/hook.cpp src/core/hook_extras.cpp
-  src/game/character.cpp src/game/vehicles.cpp src/game/effects.cpp src/game/profile.cpp src/game/teleport.cpp
-  src/game/workshop.cpp src/game/arsenal.cpp src/game/people.cpp src/game/powers.cpp src/game/overlay.cpp src/game/looks.cpp
-  src/pages/player.cpp src/pages/weapons.cpp src/pages/teleport.cpp src/pages/world.cpp
-  src/pages/workshop.cpp src/pages/people.cpp src/pages/fun.cpp src/pages/finder.cpp src/pages/extras.cpp
-  src/pages/characters.cpp src/pages/vehicles.cpp
-  src/pages/main.cpp src/pages/settings.cpp src/pages/about.cpp)
+# O menu do Bogdy, com os nossos encaixes marcados com "VIceMenu:"
+file(GLOB BASE_FILES CONFIGURE_DEPENDS src/menu/*.cpp)
+add_library(bogdy OBJECT ${BASE_FILES})
+target_compile_options(bogdy PRIVATE /W2)
+target_include_directories(bogdy SYSTEM PRIVATE ${HOOK}/inc)
+target_include_directories(bogdy PRIVATE src src/menu src/menu/include)
+
+add_library(vicemenu MODULE $<TARGET_OBJECTS:bogdy> src/menu/bogdymenu.rc src/core/hook.cpp src/vice/look.cpp src/vice/codex.cpp)
 set_target_properties(vicemenu PROPERTIES OUTPUT_NAME VIceMenu SUFFIX .asi PREFIX "")
 target_include_directories(vicemenu SYSTEM PRIVATE ${HOOK}/inc)
-target_link_libraries(vicemenu PRIVATE core ${HOOK_LIB} user32)
+target_include_directories(vicemenu PRIVATE src/menu src/menu/include)
+target_link_libraries(vicemenu PRIVATE core ${HOOK_LIB} delayimp user32 gdi32 version ws2_32)
+target_link_options(vicemenu PRIVATE /DELAYLOAD:ViceHook.dll)
 add_dependencies(vicemenu hook_lib)
 
 # --- Pacote: o que vai para a pasta de mods, em build/package ---
@@ -55,8 +55,7 @@ foreach(file ${DATA_FILES})
 endforeach()
 foreach(pair "VIceMenu.txt|LICENSE" "ViceHook.txt|third_party/vicehook/LICENSE"
              "MinHook.txt|third_party/vicehook/LICENSE-minhook.txt" "NativeDB.md|third_party/vicehook/NOTICE.md"
-             "gta6-hash-database.txt|third_party/gta6-hash-database-LICENSE"
-             "BogdyMenu.txt|third_party/bogdy-menu-LICENSE" "HonorEditor.txt|third_party/honor-editor-LICENSE" "LeonidaMap.txt|third_party/leonida-map-LICENSE")
+             "BogdyMenu.txt|third_party/bogdy-menu-LICENSE" "BogdyMenu-credits.txt|third_party/bogdy-menu-NOTICE.txt" "LeonidaMap.txt|third_party/leonida-map-LICENSE")
   string(REPLACE "|" ";" pair ${pair})
   list(GET pair 0 name)
   list(GET pair 1 source)
@@ -104,9 +103,6 @@ target_link_libraries(painter PUBLIC core d2d1 windowscodecs ole32)
 add_executable(unit tests/unit.cpp tests/unit_app.cpp)
 target_link_libraries(unit PRIVATE painter app)
 add_test(NAME unit COMMAND unit ${CMAKE_SOURCE_DIR} ${HOOK}/bin/ViceHook.dll)
-
-add_executable(preview tests/preview.cpp)
-target_link_libraries(preview PRIVATE painter app)
 
 add_library(fake_hook SHARED tests/fake_hook.cpp)
 set_target_properties(fake_hook PROPERTIES OUTPUT_NAME ViceHook

@@ -5,9 +5,12 @@
 
 #include "app/install.h"
 #include "ui/theme.h"
-#include "ui/view.h"
+#include "ui/canvas.h"
 
 namespace vicemenu {
+
+struct Box { float x = 0, y = 0, w = 0, h = 0; };
+enum class NoticeKind { Info, Done, Error };
 
 struct PortRow {
     Port port;

@@ -38,24 +38,23 @@ A 0.1.0 foi aberta no jogo pelo usuário (Vodka Continued AMD, ViceHook 0.3.5): 
   - **Teleporte debaixo da terra:** a espera era a 300 m, longe demais para o chão carregar. Agora é perto do solo, a busca acha a superfície mais alta (telhado, ponte, rua, água) e, se ele atravessar o chão logo depois, volta para cima. Opção nova: chegar de 0 a 100 m acima.
   - **Honra na hora:** escolher na lista e apertar Enter, nota de -100 a 10, linha "Agora" e trava separada, como na 3.7.1.
   - O usuário autorizou consultar o teleporte e a honra do menu antigo. O código foi escrito aqui, mas segue o método dele.
-- **0.5.1:** a pedido do usuário, teleporte e honra funcionam como na 3.7.1 (mesmas alturas, tempos e notas), com crédito ao Bogdy Menu e ao Kerosene. O log diz onde cada teleporte chegou. Falta confirmar os dois no jogo.
+- **0.5.1:** a pedido do usuário, teleporte e honra funcionam como na 3.7.1 (mesmas alturas, tempos e notas), com crédito ao Bogdy Menu. O log diz onde cada teleporte chegou. Falta confirmar os dois no jogo.
+
+- **0.6.0:** a pedido do usuário, a base passou a ser o código do Bogdy da 3.7.1, com o nosso visual e o que temos de diferente. O código próprio da 0.5 saiu; está no histórico do `main`. O ViceHook simulado, os testes e as imagens do README foram refeitos para a base.
 
 ## Próximos passos
 
-1. **Testar no jogo, com o usuário.** Primeiro: o teleporte (prédio, rua, morro, mar, dentro de um carro) e a honra da 0.5.1. Depois: a troca de personagem (era o defeito visto) e a volta. Depois: rastreador, honra, dinheiro, altura do chão no teleporte, peças de carroceria, visuais, animações e celular.
-2. VIce Codex ler o `live.json` (outro repositório).
-3. Lugares do guia nos outros idiomas; idiomas italiano, holandês, polonês, árabe, japonês e coreano.
+1. **Testar no jogo, com o usuário:** abrir e fechar, teleporte (prédio, rua, morro, mar, dentro de um carro), honra, "Chegar mais alto", marcadores do guia, veículos, roupas e troca de personagem.
+2. Traduzir os textos longos que a base deixa em inglês (cerca de 280 em português e 450 a 550 em francês, alemão, russo, turco e chinês).
+3. VIce Codex ler o `live.json` (outro repositório).
 
 ## O que saber antes de mexer
 
-- Compilar e testar: `.\build.ps1` (`-Preview` gera as imagens). O pacote para o VIceStation sai em `build\package`. A arte vem de `python tools\make_art.py`.
-- O ViceHook carrega uma cópia temporária do `.asi`: a pasta de dados é achada pelo `ViceHook.dll` (`src/core/hook.cpp`).
-- Ele só tira do jogo o direcional, A e B: o menu não deve usar outros botões do controle.
-- Ele não avisa repetição de tecla; quem repete é `src/input/input.cpp`.
-- `spawnVehicle`, `spawnPed` e `spawnObject` esperam alguns quadros. Por isso rodam numa segunda fibra: `app.jobs.start(...)`, um trabalho por vez.
-- `SET_PLAYER_MODEL` não faz nada nesta versão do jogo. A troca cria a pessoa e chama `CHANGE_PLAYER_PED` (`_0x0AB768C90340657C`); o original fica escondido e parado.
-- **Salvamento automático com o personagem trocado:** o save pode abrir com a Lucia no lugar do Jason. O ViceHook segura esses saves (`holdGameSaves`, desde o 0.9.1).
-- Chaves só nossas no `settings.ini` começam com `vm.`, para não colidir com as do menu antigo.
+- Compilar e testar: `.\build.ps1`. O pacote para o VIceStation sai em `build\package`. A arte vem de `python tools\make_art.py`; as imagens do README, de `build\shots.exe` e `tools\make_shots.py`.
+- Texto novo no menu: o inglês fica no código e a tradução em `data/VIceMenu/locales`, com a chave `text.` mais o FNV-1a de 64 bits do inglês. Mudar o inglês muda a chave. Os textos nossos vão depois de `# VIceMenu 0.6`, e o teste acusa o que faltar.
+- O nome "Bogdy Menu" nos textos vira "VIceMenu" ao ser mostrado (`brand()` em `i18n.cpp`).
+- Teclas por port: `kAuto...` em `ui.cpp`. F2 no VIctory Bogdy, F4 nos outros. No Nerr, que não é um port do VIceStation, a base usa F5.
+- A leitura dos controles da base segura o `.asi` na memória por mais um instante depois de descarregado: nos testes, espere antes de soltar o ViceHook.
+- O controle só vale com o jogo na frente ou à vista (`gameInView`).
+- O e2e navega pelos nomes em inglês e procura a tradução na tela.
 - O ViceHook só desenha retângulos retos: cantos redondos são `Canvas::round` e `Canvas::card`, em pixels inteiros.
-- O e2e navega pelo nome dos itens em espanhol (`use("...")`): mudar a ordem não quebra o roteiro, mudar o texto em `es-MX.ini` pode quebrar.
-- Texto novo: `tr("chave", "English")` e a tradução nos arquivos de `data/VIceMenu/lang`. O teste acusa a que faltar.

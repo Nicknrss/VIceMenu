@@ -1,4 +1,4 @@
-"""Monta src/game/codex.inc com os lugares e os códigos de cofre do VIce Codex, do mesmo autor (GPL-3.0).
+"""Monta src/vice/codex_data.inc com os lugares e os códigos de cofre do VIce Codex, do mesmo autor (GPL-3.0).
 
     python -I tools/make_codex.py <pasta do vice-codex>
 
@@ -41,5 +41,5 @@ assert len(codes) == wrote, (len(codes), wrote)
 out.append("const CodexCode kCodexCodes[] = {")
 out += ["    {%s, %s, %s}," % tuple(map(quote, c)) for c in codes]
 out.append("};")
-(ROOT / "src/game/codex.inc").write_text("\n".join(out) + "\n", encoding="utf-8", newline="\n")
+(ROOT / "src/vice/codex_data.inc").write_text("\n".join(out) + "\n", encoding="utf-8", newline="\n")
 print(count, "lugares,", len(codes), "códigos")
