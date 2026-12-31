@@ -31,6 +31,9 @@ A 0.1.0 foi aberta no jogo pelo usuário (Vodka Continued AMD, ViceHook 0.3.5): 
 - **Controle pelo celular** (`src/remote`): servidor próprio, só na rede de casa, chave nova a cada vez, desligado por padrão. Para antes de o ViceHook descarregar o menu; sem esse aviso (ViceHook antes do 0.10.0) não liga.
 - **Atualização:** o VIceStation 3.8 procura a versão nova nas releases deste repositório e instala o `VIceMenu-<versão>-mods.zip`, com o ViceHook. A 3.7.1 não faz isso.
 
+- **Imagens do README:** `build/shots.exe` tira as telas do `.asi`, `tools/backdrop.html` é o fundo e `tools/make_shots.py` junta tudo em `docs/images`. Trocar por capturas do jogo quando houver.
+- **Releases:** a partir da 0.2.0, normais, e não pré-lançamento (decisão do usuário).
+
 ## Próximos passos
 
 1. **Testar no jogo, com o usuário.** Primeiro: a troca de personagem (era o defeito visto) e a volta. Depois: rastreador, honra, dinheiro, altura do chão no teleporte, peças de carroceria, visuais, animações e celular.

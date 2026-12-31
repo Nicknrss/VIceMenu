@@ -115,6 +115,8 @@ target_compile_definitions(fake_hook PRIVATE VICEHOOK_BUILDING)
 target_include_directories(fake_hook SYSTEM PRIVATE ${HOOK}/inc)
 target_link_libraries(fake_hook PRIVATE painter)
 
+add_executable(shots tests/shots.cpp)  # as telas do README, ver tools/make_shots.py
+target_link_libraries(shots PRIVATE core user32)
 add_executable(e2e tests/e2e.cpp)
 target_link_libraries(e2e PRIVATE core user32)
 add_custom_command(TARGET e2e POST_BUILD

@@ -1,8 +1,20 @@
 # VIceMenu
 
+![VIceMenu open on its main page, over a sunset avenue](docs/images/menu.webp)
+
 The in-game menu of [VIceStation](https://github.com/Nicknrss/VIceStation): one menu, the same in every port. Story mode only.
 
 **Status:** early version. It passes its tests against a simulated ViceHook, but version 0.2.0 **has not been tried in the game yet**. Back up your saves first.
+
+## A look at it
+
+| Vehicles | Workshop | Characters |
+| :---: | :---: | :---: |
+| ![Supercars page with an Emerus just delivered](docs/images/vehicles.webp) | ![Workshop page with the main color set to red](docs/images/workshop.webp) | ![Characters page after swapping to Niko Bellic](docs/images/characters.webp) |
+| **Weapons** | **VIce Codex guide** | **On your phone** |
+| ![Weapons page after receiving every weapon](docs/images/weapons.webp) | ![Guide page with treasures, watches and hidden packages](docs/images/codex.webp) | ![The menu's page on a phone, with tuning controls](docs/images/phone.webp) |
+
+<sub>The menu's real pages, drawn by the plugin outside the game. The scenery behind them is our own illustration, not a GTA VI screenshot.</sub>
 
 ## What it does
 

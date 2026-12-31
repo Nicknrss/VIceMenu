@@ -324,3 +324,5 @@ extern "C" __declspec(dllexport) BOOL simSelected(const char* start) {
     return FALSE;
 }
 extern "C" __declspec(dllexport) BOOL simSnapshot(const wchar_t* path, int w, int h) { return paintPng(g_draw, w, h, 1, path); }
+// Só o que o menu desenhou, com fundo transparente: para as imagens do README
+extern "C" __declspec(dllexport) BOOL simOverlay(const wchar_t* path, int w, int h) { return paintPng(g_draw, w, h, 0, path); }
