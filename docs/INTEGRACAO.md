@@ -59,3 +59,14 @@ O VIceStation tem 14 idiomas e hoje manda ao menu: `pt-BR`, `en-US`, `es-MX`, `f
 - Os dados salvos pelo menu antigo estão na mesma pasta `VIceMenu`, noutro formato. O novo não pode falhar ao encontrá-los nem apagá-los.
 - No VIctory Bogdy o launcher guarda o `BogdyMenu.asi` do port como `.off`. Isso continua.
 - `native/vicemenu`, as licenças antigas e os créditos do README do VIceStation só saem quando o menu antigo sair de fato.
+- O menu novo precisa do ViceHook 0.38.1 (`third_party/vicehook/bin/ViceHook.dll`). O VIceStation deve instalar essa cópia; com a 0.3.x, dinheiro, armas, oficina, roupas e gravidade não funcionam.
+
+## Posição ao vivo, para o VIce Codex
+
+Com "Compartilhar minha posição" ligado, o menu grava `mods/VIceMenu/live.json` uma vez por segundo e apaga ao desligar. Só neste PC; nada vai pela rede.
+
+```
+{"format":1,"time":1798700000,"x":-6600.00,"y":4229.00,"z":12.50,"heading":1.571}
+```
+
+`time` é a hora em segundos (Unix): se tiver mais de 10 segundos, o jogo fechou. `x` e `y` são metros do jogo; no `map.json` do VIce Codex, `px = (x + 12288) / 2` e `py = (12288 - y) / 2`. `heading` em radianos.

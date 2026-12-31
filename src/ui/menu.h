@@ -2,6 +2,7 @@
 // leem e mudam o valor dele.
 #pragma once
 #include <functional>
+#include <map>
 #include <string>
 #include <unordered_map>
 #include <vector>
@@ -30,6 +31,8 @@ struct Item {
     std::string target;                              // Link: id da página
     Picture icon = Picture::Count;                   // Link; Count é sem ícone
     std::string info;                                // Info
+    std::function<std::string()> live;               // Info que muda sozinha; no lugar de `info`
+    std::string from;                                // a página de onde veio, quando é mostrada em outra (busca, favoritos)
 
     bool selectable() const { return kind != ItemKind::Header; }
     std::string valueText() const;  // o que aparece à direita; vazio se não houver
@@ -46,6 +49,8 @@ public:
                 std::function<void(double)> set, std::function<std::string(double)> format = {});
     void link(std::string label, std::string help, std::string target, Picture icon = Picture::Count);
     void info(std::string label, std::string value, std::string help = {});
+
+    void borrow(Item item) { items.push_back(std::move(item)); }
 
     std::vector<Item> items;
 
@@ -68,6 +73,12 @@ public:
     void close();
     bool isOpen() const { return open_; }
     void handle(const NavEvent& event);
+    void pick(unsigned page, int item, Nav nav);  // do celular: só se a página ainda for a mesma
+    std::function<void(const std::string& page, const Item& item)> onMark;
+    std::function<void(const std::string& page, const Item& item)> onUse;  // antes de cada comando num item
+    // Os itens de todas as páginas que `wanted` aceitar, na ordem das páginas.
+    std::vector<Item> collect(const std::function<bool(const std::string& page, const Item& item)>& wanted, size_t most) const;
+    std::string pageId() const { return stack_.empty() ? std::string() : stack_.back(); }
     // Remonta a página depois do comando em curso (troca de idioma, lista que mudou).
     void refresh() { refresh_ = true; }
     void applyRefresh();
@@ -94,7 +105,7 @@ private:
     void rememberCursor();
     void keepCursorVisible();
 
-    std::unordered_map<std::string, PageDef> defs_;
+    std::map<std::string, PageDef> defs_;
     std::unordered_map<std::string, int> cursors_;  // onde o jogador estava em cada página
     std::vector<std::string> stack_;
     Page page_;

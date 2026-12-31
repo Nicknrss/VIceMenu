@@ -90,4 +90,3 @@ Pedido do usuário em 2026-12-30: o menu também funciona sozinho. Um `VIceMenu.
 
 ## Decisões em aberto
 
-- Atualizar o ViceHook do pacote, para segurar o salvamento automático com o personagem trocado.

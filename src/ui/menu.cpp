@@ -20,7 +20,7 @@ std::string Item::valueText() const {
             snprintf(text, sizeof(text), step == std::floor(step) ? "%.0f" : "%.2f", value);
             return text;
         }
-        case ItemKind::Info: return info;
+        case ItemKind::Info: return live ? live() : info;
         default: return {};
     }
 }
@@ -124,6 +124,24 @@ void Menu::build() {
     keepCursorVisible();
 }
 
+std::vector<Item> Menu::collect(const std::function<bool(const std::string&, const Item&)>& wanted, size_t most) const {
+    std::vector<Item> out;
+    for (const auto& [id, def] : defs_) {
+        if (id == "search" || id == "favorites" || id == "recent") continue;  // elas mesmas usam esta função
+        Page page;
+        def.build(page);
+        for (Item& item : page.items) {
+            if (out.size() >= most) return out;
+            if (!item.selectable() || item.kind == ItemKind::Info || !wanted(id, item)) continue;
+            item.from = id;
+            item.icon = Picture::Count;
+            if (item.help.empty()) item.help = def.title();
+            out.push_back(std::move(item));
+        }
+    }
+    return out;
+}
+
 void Menu::applyRefresh() {
     if (refresh_ && open_) build();
 }
@@ -187,6 +205,13 @@ void Menu::back() {
     show(previous);
 }
 
+void Menu::pick(unsigned page, int item, Nav nav) {
+    if (!open_ || page != serial_ || item < 0 || item >= static_cast<int>(page_.items.size()) || !page_.items[item].selectable()) return;
+    cursor_ = item;
+    keepCursorVisible();
+    handle({nav, 0});
+}
+
 void Menu::handle(const NavEvent& event) {
     if (!open_) return;
     if (event.nav == Nav::Back) return back();
@@ -195,7 +220,12 @@ void Menu::handle(const NavEvent& event) {
     if (cursor_ < 0) return;
     Item& item = page_.items[cursor_];
     const std::string label = item.label;
+    if (event.nav == Nav::Mark) {
+        if (onMark && item.kind != ItemKind::Info) onMark(item.from.empty() ? stack_.back() : item.from, item);
+        return applyRefresh();
+    }
     try {
+        if (onUse && item.kind != ItemKind::Info) onUse(item.from.empty() ? stack_.back() : item.from, item);
         if (event.nav == Nav::Accept) accept(item);
         else change(item, event.nav == Nav::Left ? -1 : 1, event.repeat);
     } catch (const std::exception& error) {

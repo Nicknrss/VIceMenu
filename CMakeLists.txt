@@ -24,15 +24,19 @@ add_custom_target(hook_lib DEPENDS ${HOOK_LIB})
 # Tudo o que não depende do ViceHook: o menu, os testes e o VIceMenu.exe usam a mesma biblioteca.
 add_library(core STATIC
   src/core/files.cpp src/config/ini.cpp src/config/settings.cpp src/i18n/texts.cpp
-  src/game/models.cpp
+  src/game/models.cpp src/game/weapons.cpp src/game/places.cpp src/game/saved.cpp src/game/catalogs.cpp
+  src/remote/qr.cpp src/remote/server.cpp
   src/input/shortcut.cpp src/input/input.cpp
-  src/ui/canvas.cpp src/ui/text_metrics.cpp src/ui/theme.cpp src/ui/menu.cpp src/ui/view.cpp)
+  src/ui/canvas.cpp src/ui/text_metrics.cpp src/ui/theme.cpp src/ui/menu.cpp src/ui/find.cpp src/ui/view.cpp)
 target_include_directories(core PUBLIC src)
-target_link_libraries(core PUBLIC dwrite)
+target_link_libraries(core PUBLIC dwrite ws2_32 bcrypt)
 
 add_library(vicemenu MODULE
-  src/core/plugin.cpp src/core/app.cpp src/core/hook.cpp
-  src/game/character.cpp src/game/vehicles.cpp
+  src/core/plugin.cpp src/core/app.cpp src/core/hook.cpp src/core/hook_extras.cpp
+  src/game/character.cpp src/game/vehicles.cpp src/game/effects.cpp src/game/profile.cpp src/game/teleport.cpp
+  src/game/workshop.cpp src/game/arsenal.cpp src/game/people.cpp src/game/powers.cpp src/game/overlay.cpp src/game/looks.cpp
+  src/pages/player.cpp src/pages/weapons.cpp src/pages/teleport.cpp src/pages/world.cpp
+  src/pages/workshop.cpp src/pages/people.cpp src/pages/fun.cpp src/pages/finder.cpp src/pages/extras.cpp
   src/pages/characters.cpp src/pages/vehicles.cpp
   src/pages/main.cpp src/pages/settings.cpp src/pages/about.cpp)
 set_target_properties(vicemenu PROPERTIES OUTPUT_NAME VIceMenu SUFFIX .asi PREFIX "")
@@ -51,7 +55,8 @@ foreach(file ${DATA_FILES})
 endforeach()
 foreach(pair "VIceMenu.txt|LICENSE" "ViceHook.txt|third_party/vicehook/LICENSE"
              "MinHook.txt|third_party/vicehook/LICENSE-minhook.txt" "NativeDB.md|third_party/vicehook/NOTICE.md"
-             "gta6-hash-database.txt|third_party/gta6-hash-database-LICENSE")
+             "gta6-hash-database.txt|third_party/gta6-hash-database-LICENSE"
+             "HonorEditor.txt|third_party/honor-editor-LICENSE" "LeonidaMap.txt|third_party/leonida-map-LICENSE")
   string(REPLACE "|" ";" pair ${pair})
   list(GET pair 0 name)
   list(GET pair 1 source)

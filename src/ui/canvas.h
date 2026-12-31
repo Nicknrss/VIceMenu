@@ -15,7 +15,7 @@ Color blend(Color from, Color to, float amount);  // 0 = from, 1 = to
 double contrast(Color a, Color b);                // razão de contraste WCAG, sem olhar a opacidade
 
 enum class Align { Left = 0, Center = 1, Right = 2 };
-enum class Picture { Header, Player, Wanted, Vehicle, Weapon, Teleport, World, Music, Settings, About, Count };
+enum class Picture { Header, Player, Wanted, Money, Profile, Vehicle, Weapon, Teleport, World, Music, Settings, About, Count };
 // Nome do arquivo em VIceMenu\\images.
 const char* pictureFile(Picture picture);
 

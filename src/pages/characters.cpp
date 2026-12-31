@@ -59,6 +59,9 @@ void defineCharactersPage(App& app) {
             const auto people = streetPeople();
             become(app, people[GetTickCount64() % people.size()], tr("characters.random", "Random passer-by"));
         });
+        page.link(tr("clothes.title", "Clothes"), {}, "clothes");
+        page.link(tr("looks.title", "Saved looks"), {}, "looks");
+        page.link(tr("scenes.title", "Animations"), {}, "scenes");
         page.header(tr("characters.known", "Well-known faces"));
         for (const PersonModel& who : knownPeople()) person(app, page, who);
         page.header(tr("characters.story", "Everyone else in the story"));

@@ -5,6 +5,7 @@
 #include <map>
 #include <string>
 
+#include "config/cheats.h"
 #include "config/ini.h"
 #include "input/shortcut.h"
 
@@ -18,7 +19,9 @@ struct Settings {
     bool rightSide = false;
     std::string theme = "sunset";
     bool animations = true;
-    bool spawnInside = true, spawnReplace = true;
+    bool spawnInside = true, spawnReplace = true, spawnClean = true;
+    bool shareLive = false;  // a posição, num arquivo deste PC, para o VIce Codex
+    Cheats cheats;
 
     static constexpr int kMinSize = 80, kMaxSize = 130;
     // Um valor ausente ou inválido fica no padrão.

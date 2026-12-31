@@ -24,6 +24,10 @@ Settings Settings::read(const IniFile& ini) {
     if (const auto v = ini.get("vm.animations")) out.animations = *v != "0";
     if (const auto v = ini.get("vm.spawn_inside")) out.spawnInside = *v != "0";
     if (const auto v = ini.get("vm.spawn_replace")) out.spawnReplace = *v != "0";
+    if (const auto v = ini.get("vm.spawn_clean")) out.spawnClean = *v != "0";
+    if (const auto v = ini.get("vm.share_live")) out.shareLive = *v == "1";
+    for (const CheatKey& cheat : kCheatKeys)
+        if (const auto v = ini.get(cheat.key)) out.cheats.*cheat.value = *v == "1";
     return out;
 }
 

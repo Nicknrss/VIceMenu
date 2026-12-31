@@ -11,5 +11,8 @@ using SimBlocked = unsigned (*)();
 using SimPlayerModel = unsigned long long (*)();
 using SimVehicles = int (*)();
 using SimSet = void (*)(int what, int value);
-enum SimFlag { kSimRefuse, kSimStorySwap, kSimSeat };
+using SimGet = int (*)(int what);
+enum SimFlag { kSimRefuse, kSimStorySwap, kSimSeat, kSimWaypoint, kSimStars, kSimMaxStars, kSimHonorJason, kSimHonorLucia,
+               kSimInvincible, kSimWallet, kSimTrackersOff, kSimWeapons, kSimHeight,
+               kSimParts, kSimPaint, kSimObjects, kSimPeopleShown, kSimExplosions, kSimShooting, kSimGravity, kSimSavesHeld, kSimWorn, kSimPlateLength, kSimTopSpeed };
 using SimHasText = BOOL (*)(const char* utf8);

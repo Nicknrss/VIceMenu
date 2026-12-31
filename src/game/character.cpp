@@ -71,6 +71,8 @@ SwapResult Character::become(uint64_t model) {
     park(me, true);
     Ped next;
     const bool made = spawnPed(model, place, heading, &next);
+    // O jogo cria pessoas escondidas, e só o ViceHook 0.10.0 em diante as mostra. Sem isto, o jogador ficava invisível.
+    if (made) ENTITY::SET_ENTITY_VISIBLE(next, TRUE);
     // Criar leva alguns quadros: nesse meio-tempo o jogo pode ter trocado o jogador.
     if (!made || PLAYER::PLAYER_PED_ID() != me || !play(next)) {
         if (made) remove(next);
@@ -81,6 +83,7 @@ SwapResult Character::become(uint64_t model) {
     else own_ = me;
     model_ = next;
     remember();
+    ENTITY::SET_ENTITY_VISIBLE(next, TRUE);  // de novo, já como jogador
     return SwapResult::Done;
 }
 

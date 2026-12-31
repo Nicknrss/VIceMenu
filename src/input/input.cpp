@@ -35,6 +35,8 @@ constexpr NavKey kNavKeys[] = {
     {VK_NUMPAD6, Nav::Right},
     {VK_NUMPAD5, Nav::Accept},
     {VK_NUMPAD0, Nav::Back},
+    {VK_MULTIPLY, Nav::Mark},
+    {'F', Nav::Mark},
 };
 
 }  // namespace
@@ -63,7 +65,7 @@ void Input::onKey(int vk, bool up, bool alt, double now) {
         if (key.vk != vk) continue;
         usingPad_ = button != 0;
         if (queue_.size() < kMaxQueue) queue_.push_back({key.nav, 0});
-        heldKey_ = key.nav == Nav::Accept || key.nav == Nav::Back ? 0 : vk;
+        heldKey_ = key.nav == Nav::Accept || key.nav == Nav::Back || key.nav == Nav::Mark ? 0 : vk;
         heldNav_ = key.nav;
         heldCount_ = 0;
         heldSince_ = now;

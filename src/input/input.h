@@ -8,7 +8,7 @@
 
 namespace vicemenu {
 
-enum class Nav { Up, Down, Left, Right, Accept, Back };
+enum class Nav { Up, Down, Left, Right, Accept, Back, Mark };  // Mark: pôr ou tirar dos favoritos
 
 struct NavEvent {
     Nav nav;

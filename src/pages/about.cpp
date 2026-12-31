@@ -14,6 +14,8 @@ void defineAboutPage(App& app) {
         page.info("MinHook", "BSD 2-Clause", tr("about.minhook.help", "Part of ViceHook. By Tsuda Kageyu."));
         page.info("GTA VI NativeDB", "CC BY 4.0", tr("about.nativedb.help", "Names of the game's functions, from ScriptHook VI. Adapted for ViceHook."));
         page.info("gta6-hash-database", "MIT", tr("about.names.help", "Names of the characters and vehicles. By NotHGM."));
+        page.info("Open GTA 6 Map, gtadb.org", "CC BY 4.0", tr("about.map.help", "Places of the VIce Codex guide, adapted."));
+        page.info("Honor Editor", "MIT", tr("about.honor.help", "How the game keeps the honor of Jason and Lucia. By noburu."));
     }});
 }
 

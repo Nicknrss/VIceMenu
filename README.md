@@ -2,15 +2,20 @@
 
 The in-game menu of [VIceStation](https://github.com/Nicknrss/VIceStation): one menu, the same in every port. Story mode only.
 
-**Status:** early version. It passes its tests against a simulated ViceHook, but **has not been tried in the game yet**. Back up your saves first.
+**Status:** early version. It passes its tests against a simulated ViceHook, but version 0.2.0 **has not been tried in the game yet**. Back up your saves first.
 
 ## What it does
 
-- **Characters:** swap Jason or Lucia for Niko Bellic (the credits' "Hitman"), Brian, Vicki and about 300 others, and go back. Go back before you save: a save made as someone else, the autosave included, can load with the wrong lead.
-- **Vehicles:** 281 models in 16 types, from supercars to boats and planes, plus repair and remove.
-- **Settings:** size, side of the screen, theme and 8 languages.
-
-Player, weapons, teleport, world and music come next.
+- **Player and police:** invincible, health, stamina, speed, super jump, super punch, force field; lose, choose or lock the wanted level.
+- **Honor:** Jason's and Lucia's criminal profile, each on its own.
+- **Money and weapons:** wallet, stash, bank, 73 weapons, saved sets and nine weapon modes.
+- **Vehicles:** 280 models with no tracker on them, a workshop with paint, wheels and nearly 4,000 body parts, tuning, plates, autopilot and saved vehicles.
+- **Characters and looks:** Niko Bellic (the credits' "Hitman"), Brian, Vicki and about 300 others, saved looks and more than 4,000 clothes. Go back to your own character before you save: a save made as someone else can load with the wrong lead.
+- **People, animals and objects:** bodyguards, an inspector, 260 animals, 3,300 objects and saved builds.
+- **World:** time, weather, traffic, radio, disasters, cameras, flying, radar and speedometer.
+- **[VIce Codex](https://github.com/Nicknrss/vice-codex) guide:** 7,800 places to teleport to, collectibles included, and safe codes. Place names are in Portuguese.
+- **On your phone:** scan a QR code and use the menu from there, on your home network only.
+- **Search, favorites (Alt+1 to 9)** and 8 languages.
 
 ## Getting it
 
@@ -35,5 +40,7 @@ GPL-3.0, see `LICENSE`.
 - ViceHook SDK and `ViceHook.dll`: MIT, see `third_party/vicehook/LICENSE`. It links MinHook (BSD 2-Clause).
 - Native names and signatures: the GTA VI NativeDB from ScriptHook VI, CC BY 4.0, see `third_party/vicehook/NOTICE.md`.
 - Character and vehicle model names: [gta6-hash-database](https://github.com/NotHGM/gta6-hash-database) by NotHGM, MIT, see `third_party/gta6-hash-database-LICENSE`.
+- How the game keeps the honor of Jason and Lucia: [Honor Editor](https://github.com/noburuboer/gta6-honor-editor) by noburu, MIT, see `third_party/honor-editor-LICENSE`.
+- Places of the VIce Codex guide: Open GTA 6 Map and gtadb.org, CC BY 4.0, adapted, see `third_party/leonida-map-LICENSE`.
 
 No game code or assets are included. Not affiliated with Rockstar Games or Take-Two Interactive.

@@ -1,3 +1,5 @@
+#include <iterator>
+
 #include "core/app.h"
 #include "i18n/texts.h"
 #include "pages/pages.h"
@@ -32,6 +34,23 @@ void defineSettingsPage(App& app) {
                         app.save("vm.animations", on ? "1" : "0");
                         app.refreshLook();
                     });
+        std::vector<std::string> keys, pads;
+        for (int vk = VK_F1; vk <= VK_F12; vk++) keys.push_back(menuKeyName(vk));
+        page.list(tr("settings.key", "Key that opens the menu"), {}, keys, [&app] { return app.settings.menuKey - VK_F1; }, [&app](int index) { app.setMenuKey(VK_F1 + index); });
+        static constexpr const char* kPads[] = {"RB+Down", "RB+Left", "RB+Right", "RB+Up", "LB+RB", "LS+RS", "LB+Down", "LB+Up"};
+        for (const char* pad : kPads) pads.emplace_back(pad);
+        page.list(tr("settings.pad", "Controller shortcut"), tr("settings.pad.help", "VIceStation uses the same one in every port."), pads,
+                  [&app] {
+                      for (int i = 0; i < static_cast<int>(std::size(kPads)); i++)
+                          if (Shortcut::parse(kPads[i])->buttons == app.settings.shortcut.buttons) return i;
+                      return -1;
+                  },
+                  [&app](int index) { app.setShortcut(*Shortcut::parse(kPads[index])); });
+        page.link(tr("diagnostics.title", "Diagnostics"), {}, "diagnostics");
+        page.action(tr("settings.reset", "Turn everything off"), tr("settings.reset.help", "Puts every option back to how it came. What you saved stays."), [&app] {
+            app.resetOptions();
+            app.notices.push(NoticeKind::Done, tr("settings.reset.done", "Everything is back to how it came."));
+        });
         std::vector<std::string> names;
         for (const Language& language : languages()) names.push_back(language.name);
         page.list(tr("settings.language", "Language"), tr("settings.language.help", "Changes right away."), names,

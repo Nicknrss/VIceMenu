@@ -1,5 +1,6 @@
 #include "i18n/texts.h"
 
+#include <map>
 #include <unordered_map>
 
 #include "config/ini.h"
@@ -10,6 +11,7 @@ namespace vicemenu {
 namespace {
 
 std::unordered_map<std::string, std::string> g_texts;
+std::map<std::string, std::string> g_shown;  // o que tr() já devolveu
 
 void replaceAll(std::string& text, std::string_view from, std::string_view to) {
     for (size_t at = 0; (at = text.find(from, at)) != std::string::npos; at += to.size()) text.replace(at, from.size(), to);
@@ -58,7 +60,18 @@ void useLanguageText(std::string_view rest) {
 
 std::string tr(const char* key, const char* english) {
     const auto it = g_texts.find(key);
-    return it == g_texts.end() ? english : it->second;
+    return g_shown[key] = it == g_texts.end() ? std::string(english) : it->second;
+}
+
+std::string keyOfText(const std::string& text) {
+    for (const auto& [key, shown] : g_shown)
+        if (shown == text) return key;
+    return text;
+}
+
+std::string textOfKey(const std::string& key) {
+    const auto it = g_shown.find(key);
+    return it == g_shown.end() ? key : it->second;
 }
 
 std::string fillIn(std::string text, std::string_view a, std::string_view b) {

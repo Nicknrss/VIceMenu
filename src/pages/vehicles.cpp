@@ -38,6 +38,8 @@ bool isLarge(int group) {
     }
 }
 
+}  // namespace
+
 void tellVehicle(App& app, VehicleResult result, const std::string& done) {
     switch (result) {
         case VehicleResult::Done: return app.notices.push(NoticeKind::Done, done);
@@ -48,12 +50,16 @@ void tellVehicle(App& app, VehicleResult result, const std::string& done) {
     }
 }
 
+namespace {
+
 void create(App& app, const VehicleModel& vehicle) {
     app.jobs.start([&app, vehicle] {
         log(std::string("vehicle: ") + vehicle.model);
         SpawnOptions options;
         options.inside = app.settings.spawnInside && vehicle.group != static_cast<int>(VehicleGroup::Trailers);
         options.replace = app.settings.spawnReplace;
+        options.clean = app.settings.spawnClean;
+        options.plate = app.plate;
         options.distance = isLarge(vehicle.group) ? 14.f : 6.f;
         tellVehicle(app, app.vehicles.create(modelKey(vehicle.model), options), fillIn(tr("vehicles.done", "{0} delivered."), vehicle.name));
     });
@@ -63,6 +69,13 @@ void create(App& app, const VehicleModel& vehicle) {
 
 void defineVehiclesPage(App& app) {
     app.menu.define("vehicles", {[] { return tr("vehicles.title", "Vehicles"); }, [&app](Page& page) {
+        page.link(tr("workshop.title", "Workshop"), tr("workshop.help", "Paint, wheels, neon and engine."), "workshop");
+        page.link(tr("garage.title", "Saved vehicles"), {}, "garage");
+        page.link(tr("special.title", "Special vehicles"), {}, "special");
+        page.link(tr("autopilot.title", "Autopilot"), {}, "autopilot");
+        page.link(tr("tune.title", "Controls and tuning"), {}, "tune");
+        page.link(tr("plate.title", "License plate"), {}, "plate");
+        page.link(tr("byname.title", "Create by name"), {}, "byname");
         page.header(tr("vehicles.create", "Create a vehicle"));
         for (int group = 0; group < static_cast<int>(VehicleGroup::Count); group++) {
             int count = 0;
@@ -82,9 +95,32 @@ void defineVehiclesPage(App& app) {
                         app.settings.spawnReplace = on;
                         app.save("vm.spawn_replace", on ? "1" : "0");
                     });
+        page.toggle(tr("vehicles.clean", "Without a tracker"), tr("vehicles.clean.help", "New vehicles come with no tracker and don't count as stolen."),
+                    [&app] { return app.settings.spawnClean; },
+                    [&app](bool on) {
+                        app.settings.spawnClean = on;
+                        app.save("vm.spawn_clean", on ? "1" : "0");
+                    });
         page.header(tr("vehicles.current", "Your vehicle"));
         page.action(tr("vehicles.repair", "Repair and wash"), tr("vehicles.repair.help", "Works on the vehicle you are in, or on the last one you drove."), [&app] {
             app.jobs.start([&app] { tellVehicle(app, app.vehicles.repair(), tr("vehicles.repaired", "Good as new.")); });
+        });
+        page.action(tr("vehicles.untrack", "Remove the tracker"), tr("vehicles.repair.help", "Works on the vehicle you are in, or on the last one you drove."), [&app] {
+            app.jobs.start([&app] { tellVehicle(app, app.vehicles.clean(), tr("vehicles.untracked", "This vehicle has no tracker now.")); });
+        });
+        cheat(app, page, tr("vehicles.never_tracked", "No tracker in any vehicle"), tr("vehicles.never_tracked.help", "Removes it from every vehicle you get into."), &Cheats::noTrackers);
+        cheat(app, page, tr("vehicles.invincible", "Indestructible"), tr("vehicles.invincible.help", "The vehicle you are in takes no damage."), &Cheats::vehicleInvincible);
+        page.number(tr("vehicles.power", "Engine power"), {}, 1, 10, 1, [&app] { return app.settings.cheats.enginePower; },
+                    [&app](double value) { app.settings.cheats.enginePower = value; }, times);
+        page.action(tr("vehicles.boost", "Speed boost"), {}, [&app] {
+            app.jobs.start([&app] {
+                if (app.vehicles.boost() != VehicleResult::Done) tellVehicle(app, VehicleResult::NoVehicle, {});
+            });
+        });
+        page.action(tr("vehicles.flip", "Put it back on its wheels"), tr("vehicles.repair.help", "Works on the vehicle you are in, or on the last one you drove."), [&app] {
+            app.jobs.start([&app] {
+                if (app.vehicles.flip() != VehicleResult::Done) tellVehicle(app, VehicleResult::NoVehicle, {});
+            });
         });
         page.action(tr("vehicles.remove", "Remove the last one created"), tr("vehicles.remove.help", "Only removes vehicles that came from this menu."), [&app] {
             app.jobs.start([&app] { tellVehicle(app, app.vehicles.removeLast(), tr("vehicles.removed", "Vehicle removed.")); });

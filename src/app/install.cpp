@@ -46,7 +46,9 @@ bool hookServes(const fs::path& path) {
     bool all = true;
     for (const char* name : {"scriptRegister", "scriptUnregister", "scriptWait", "nativeInit", "nativePush64", "nativeCall", "nativeExists",
                              "keyboardHandlerRegister", "keyboardHandlerUnregister", "blockGameInput", "drawRect", "drawText", "createTexture",
-                             "drawImage", "spawnObject", "spawnVehicle", "spawnPed", "getGameVersion", "logLine"})
+                             "drawImage", "spawnObject", "spawnVehicle", "spawnPed", "getGameVersion", "logLine",
+                             // sem estas, dinheiro, armas, oficina e gravidade não funcionam
+                             "moneyAdd", "giveWeapon", "addVehiclePart", "outfitApply", "raycast", "holdGameSaves", "gravitySet"})
         all = all && GetProcAddress(module, name);
     FreeLibrary(module);
     return all;

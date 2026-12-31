@@ -140,7 +140,6 @@ const VehicleModel kVehicles[] = {
     {6, "reclaimer", "Reclaimer", "Vapid"},
     {6, "riata", "Riata", "Vapid"},
     {6, "ridgway", "Ridgway", "Hauners"},
-    {6, "sandking_4dr", "Sandking XL", "Vapid"},
     {6, "sandkingxt", "Sandking XT", "Vapid"},
     {6, "walton", "'81 Walton", "Declasse"},
     {6, "yosemite1500", "Yosemite 1500", "Declasse"},

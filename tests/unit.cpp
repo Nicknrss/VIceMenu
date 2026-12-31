@@ -1,5 +1,6 @@
 // Configuração, atalho, entrada, navegação, textos e medidas da tela. Roda sem o jogo e sem o ViceHook.
 //   unit <raiz do repositório> <um ViceHook.dll>
+#include <winsock2.h>
 #include <windows.h>
 
 #include <cmath>
@@ -7,9 +8,16 @@
 #include <set>
 
 #include "check.h"
+#include "game/catalogs.h"
+#include "remote/qr.h"
+#include "remote/server.h"
 #include "config/settings.h"
 #include "core/files.h"
 #include "game/models.h"
+#include "game/places.h"
+#include "game/saved.h"
+#include "ui/find.h"
+#include "game/weapons.h"
 #include "i18n/texts.h"
 #include "record_canvas.h"
 #include "ui/view.h"
@@ -237,12 +245,32 @@ static void modelsAreSound() {
     CHECK_EQ(keys.size(), count);
 }
 
+static void weaponsAndPlaces() {
+    CHECK_EQ(joaat("WEAPONSPEC_PISTOL_SERVICE_DEFAULT"), 0x63701876u);  // conferido pelo ViceHook no jogo
+    CHECK_EQ(joaat("vehiclemod_advanced_tracker"), 0x2650b00fu);
+    std::set<uint32_t> keys;
+    for (const WeaponModel& weapon : weaponModels()) keys.insert(weaponKey(weapon));
+    CHECK_EQ(keys.size(), weaponModels().size());
+
+    std::vector<Place> places{{1, 1.5f, -2, 30, 90}, {4, 0, 0, 0, 0}};
+    CHECK_EQ(nextPlaceNumber(places), 5);
+    const auto again = readPlaces("lixo\n7=1 2\n9=nan 0 0 0\n" + writePlaces(places));
+    CHECK_EQ(again.size(), 2u);
+    CHECK_EQ(again[0].y, -2.f);
+    CHECK_EQ(nextPlaceNumber({}), 1);
+
+    const Settings s = Settings::read(IniFile::parse("vm.invincible=1\nvm.no_trackers=x\nvm.spawn_clean=0"));
+    CHECK(s.cheats.invincible && !s.cheats.noTrackers && !s.spawnClean);
+}
+
 static void languagesAreComplete() {
     std::set<std::string> used;
     const std::regex call("tr\\(\"([^\"]+)\"");
+    const std::regex listed("\\{\"((?:color|animal|object|scene|group|codex)\\.[a-z_]+)\"");  // nomes em tabelas
     for (const auto& entry : fs::recursive_directory_iterator(g_root / "src")) {
         const std::string text = entry.is_regular_file() ? slurp(entry.path()) : std::string();
         for (std::sregex_iterator it(text.begin(), text.end(), call), end; it != end; ++it) used.insert((*it)[1]);
+        for (std::sregex_iterator it(text.begin(), text.end(), listed), end; it != end; ++it) used.insert((*it)[1]);
     }
     CHECK(used.size() > 25);
     const fs::path dir = g_root / "data" / "VIceMenu" / "lang";
@@ -261,6 +289,103 @@ static void languagesAreComplete() {
     CHECK(!loadLanguage(g_temp, "pt-BR"));
     CHECK_EQ(tr("hint.back", "Back"), "Back");
     CHECK_EQ(fillIn("{1}-{0}", "a", "b"), "b-a");
+}
+
+static void savedSets() {
+    const auto sets = readSets("1=ab12:1,ff\r\nlixo\n2=0:\n3=1:zz\n-1=1:2\n7=5:63701876");
+    CHECK_EQ(sets.size(), size_t(3));
+    CHECK(sets[0].model == 0xab12 && sets[0].ids.size() == 2 && sets[0].ids[1] == 0xff && sets[1].ids.empty());
+    CHECK_EQ(nextSetNumber(sets), 8);
+    CHECK_EQ(writeSets(sets), "1=ab12:1,ff\n2=0:\n7=5:63701876\n");
+}
+
+static void catalogsAreSound() {
+    CHECK(props().size() > 3000 && clothes().size() > 4000 && bodyParts().size() > 3500 && clips().size() > 1500 && animalModels().size() > 200);
+    CHECK_EQ(codexKinds().size(), size_t(45));  // na ordem de kCodexNames, em pages/extras.cpp
+    CHECK_EQ(std::string(codexKinds()[0].id), "easteregg");
+    CHECK_EQ(std::string(codexKinds()[codexKinds().size() - 1].id), "landmark");
+    for (const CodexPlace& place : codexPlaces()) {
+        CHECK(place.kind >= 0 && place.kind < static_cast<int>(codexKinds().size()) && place.name[0]);
+        CHECK(std::fabs(place.x) < 13000 && std::fabs(place.y) < 13000);
+    }
+    for (const CodexCode& code : codexCodes()) CHECK(code.name[0] && code.codes[0]);
+}
+
+// O desenho é conferido com um leitor de verdade fora daqui; aqui ficam o tamanho e as marcas fixas.
+static void qrIsDrawn() {
+    Qr qr{};
+    CHECK(!makeQr(std::string(54, 'a'), qr));
+    CHECK(makeQr("http://192.168.100.200:65535/0123456789ab", qr));
+    for (int i = 0; i < 7; i++) CHECK(qr[0][i] && qr[i][0] && qr[0][kQrSize - 1 - i] && qr[kQrSize - 1][i]);
+    CHECK(!qr[7][7] && qr[kQrSize - 8][8]);
+    if (FILE* file = _wfopen((g_root / "build" / "qr.pbm").c_str(), L"wb")) {
+        fprintf(file, "P1\n%d %d\n", kQrSize + 8, kQrSize + 8);
+        for (int r = -4; r < kQrSize + 4; r++)
+            for (int c = -4; c < kQrSize + 4; c++) fputs(r >= 0 && c >= 0 && r < kQrSize && c < kQrSize && qr[r][c] ? "1 " : "0 ", file);
+        fclose(file);
+    }
+}
+
+static std::string ask(const std::string& address, const std::string& method, const std::string& path) {
+    unsigned port = 0;
+    sscanf(address.c_str(), "http://127.0.0.1:%u/", &port);
+    const SOCKET s = socket(AF_INET, SOCK_STREAM, IPPROTO_TCP);
+    sockaddr_in to{};
+    to.sin_family = AF_INET;
+    to.sin_port = htons(static_cast<u_short>(port));
+    to.sin_addr.s_addr = htonl(INADDR_LOOPBACK);
+    std::string out;
+    if (connect(s, reinterpret_cast<sockaddr*>(&to), sizeof(to)) == 0) {
+        const std::string text = method + " " + path + " HTTP/1.1\r\nHost: x\r\n\r\n";
+        send(s, text.data(), static_cast<int>(text.size()), 0);
+        char part[2048];
+        for (int got; (got = recv(s, part, sizeof(part), 0)) > 0;) out.append(part, static_cast<size_t>(got));
+    }
+    closesocket(s);
+    return out;
+}
+
+static void remoteNeedsTheKey() {
+    Remote remote;
+    CHECK(remote.start(false));
+    const std::string key = remote.address().substr(remote.address().rfind('/'));
+    CHECK_EQ(key.size(), size_t(13));
+    remote.show("{\"title\":" + jsonText("a\"b\\") + "}");
+    CHECK(ask(remote.address(), "GET", "/").rfind("HTTP/1.1 404", 0) == 0);
+    CHECK(ask(remote.address(), "GET", "/000000000000/state").rfind("HTTP/1.1 404", 0) == 0);
+    CHECK(ask(remote.address(), "GET", key + "x").rfind("HTTP/1.1 404", 0) == 0);
+    CHECK(ask(remote.address(), "GET", key).find("<title>VIceMenu") != std::string::npos);
+    CHECK(ask(remote.address(), "GET", key + "/state").find("{\"title\":\"a\\\"b\\\\\"}") != std::string::npos);
+    CHECK(ask(remote.address(), "GET", key + "/do/use/3/7").rfind("HTTP/1.1 400", 0) == 0);  // um link não manda comando
+    CHECK(ask(remote.address(), "POST", key + "/do/use/3/7").rfind("HTTP/1.1 200", 0) == 0);
+    CHECK(ask(remote.address(), "POST", key + "/do/nada").rfind("HTTP/1.1 400", 0) == 0);
+    const auto commands = remote.take();
+    CHECK_EQ(commands.size(), size_t(1));
+    if (!commands.empty()) CHECK(commands[0].what == "use" && commands[0].page == 3 && commands[0].item == 7);
+    // Desliga na hora, mesmo com um aparelho que se liga e não diz nada
+    unsigned port = 0;
+    sscanf(remote.address().c_str(), "http://127.0.0.1:%u/", &port);
+    const SOCKET mute = socket(AF_INET, SOCK_STREAM, IPPROTO_TCP);
+    sockaddr_in to{};
+    to.sin_family = AF_INET;
+    to.sin_port = htons(static_cast<u_short>(port));
+    to.sin_addr.s_addr = htonl(INADDR_LOOPBACK);
+    CHECK_EQ(connect(mute, reinterpret_cast<sockaddr*>(&to), sizeof(to)), 0);
+    Sleep(100);
+    const ULONGLONG before = GetTickCount64();
+    remote.stop();
+    CHECK(GetTickCount64() - before < 250);
+    closesocket(mute);
+    CHECK(!remote.running() && remote.address().empty());
+    CHECK(remote.start(false));  // e liga de novo
+}
+
+static void searchIgnoresAccents() {
+    CHECK_EQ(plain("Veículos À Ç Ünlü"), "veiculos a c unlu");
+    CHECK(matches("Câmera de cinema", plain("CINEMA cam")));
+    CHECK(matches("Мастерская", plain("МАСТЕР")));
+    CHECK(matches("改装厂", plain("改装")));
+    CHECK(!matches("Pintura", "motor"));
 }
 
 static void colorsAreReadable() {
@@ -382,6 +507,12 @@ int main(int argc, char** argv) {
     inputRepeatsAndOpens();
     menuNavigates();
     modelsAreSound();
+    weaponsAndPlaces();
+    savedSets();
+    searchIgnoresAccents();
+    catalogsAreSound();
+    qrIsDrawn();
+    remoteNeedsTheKey();
     languagesAreComplete();
     colorsAreReadable();
     textFits();

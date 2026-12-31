@@ -20,6 +20,10 @@ bool loadLanguage(const std::filesystem::path& langDir, std::string_view code);
 void useLanguageText(std::string_view text);
 
 std::string tr(const char* key, const char* english);
+// Para guardar num arquivo um item do menu sem depender do idioma: o texto vira a chave dele, e a chave vira o texto.
+// Um nome próprio, que não passou por tr(), fica como está.
+std::string keyOfText(const std::string& text);
+std::string textOfKey(const std::string& key);
 // Troca {0} e {1} pelos valores.
 std::string fillIn(std::string text, std::string_view a, std::string_view b = {});
 

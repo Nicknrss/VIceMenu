@@ -71,7 +71,7 @@ def vehicles(db):
     found = {}
     for r in rows(db / "data/game/vehicles.tsv"):
         model, name = r["model"], r["display_name"].strip()
-        if model not in page or not name:
+        if model not in page or not name or model == "sandking_4dr":  # só tem as peças; o carro não está no jogo
             continue
         assert int(r["model_hash"], 16) == joaat(model), model
         found[model] = [GROUPS.index(page[model]), name, r["make"].strip()]

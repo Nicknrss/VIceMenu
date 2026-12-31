@@ -115,7 +115,7 @@ void Canvas::card(float x, float y, float w, float h, float radius, float line, 
 }
 
 const char* pictureFile(Picture picture) {
-    const char* const names[] = {"header", "player", "wanted", "vehicle", "weapon", "teleport", "world", "music", "settings", "about"};
+    const char* const names[] = {"header", "player", "wanted", "money", "profile", "vehicle", "weapon", "teleport", "world", "music", "settings", "about"};
     return names[static_cast<int>(picture)];
 }
 
