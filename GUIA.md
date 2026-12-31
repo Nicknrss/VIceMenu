@@ -2,13 +2,13 @@
 
 ## O objetivo
 
-Um menu exclusivo do VIceStation, com código próprio, que substitui o atual em todos os ports. O atual é uma versão modificada do Bogdy Menu; o novo cobre o que ele faz, sem usar nada dele.
+Um menu exclusivo do VIceStation, com código próprio, que substitui o atual em todos os ports. O atual é uma versão modificada do Bogdy Menu; o novo cobre o que ele faz, com o nosso visual. Só o teleporte e a honra são adaptados dele, com crédito.
 
 Pedidos do usuário que valem aqui:
 
 - "Pegar todo o sistema do VIceMenu, que é baseado no Bogdy, e fazer o nosso, com código próprio", e depois substituir nos ports.
 - Repositório no GitHub só dele.
-- Sem crédito ao menu do Bogdy, já que o código é nosso.
+- Crédito ao Bogdy Menu pelo teleporte e pela honra, que têm de funcionar como na 3.7.1 (2026-12-31; antes o pedido era não usar nem creditar).
 - Sem Z-ROX.
 - Mudar um pouco as cores, "pouca coisa", mantendo a estética do GTA 6.
 

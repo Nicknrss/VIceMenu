@@ -4,7 +4,7 @@
 
 The in-game menu of [VIceStation](https://github.com/Nicknrss/VIceStation): one menu, the same in every port. Story mode only.
 
-**Status:** early version. It passes its tests against a simulated ViceHook, but the new teleport and honor of version 0.5.0 **have not been tried in the game yet**. Back up your saves first.
+**Status:** early version. It passes its tests against a simulated ViceHook, but the new teleport and honor of version 0.5.1 **have not been tried in the game yet**. Back up your saves first.
 
 ## A look at it
 
@@ -36,7 +36,7 @@ Download `VIceMenu.exe` from the [releases](https://github.com/Nicknrss/VIceMenu
 
 ## About
 
-VIceMenu is a plugin for [ViceHook](https://github.com/0x000NULL/vicehook). The menu's own code is written from scratch for this project.
+VIceMenu is a plugin for [ViceHook](https://github.com/0x000NULL/vicehook). The menu's own code is written for this project; teleport and honor were inspired by Bogdy Menu, credited below.
 
 It will also come inside VIceStation. On its own, it is a single `VIceMenu.exe` that turns the menu on or off in a port's folder.
 
@@ -54,6 +54,7 @@ GPL-3.0, see `LICENSE`.
 - Native names and signatures: the GTA VI NativeDB from ScriptHook VI, CC BY 4.0, see `third_party/vicehook/NOTICE.md`.
 - Character and vehicle model names: [gta6-hash-database](https://github.com/NotHGM/gta6-hash-database) by NotHGM, MIT, see `third_party/gta6-hash-database-LICENSE`.
 - How the game keeps the honor of Jason and Lucia: [Honor Editor](https://github.com/noburuboer/gta6-honor-editor) by noburu, MIT, see `third_party/honor-editor-LICENSE`.
+- Teleport and honor: inspired by and adapted from [Bogdy Menu](https://github.com/ByBogdy/bogdy-menu) by ByBogdy, itself based on [Kerosene](https://github.com/ACDevkit/Kerosene) by ACDevkit, MIT, see `third_party/bogdy-menu-LICENSE`.
 - Places of the VIce Codex guide: Open GTA 6 Map and gtadb.org, CC BY 4.0, adapted, see `third_party/leonida-map-LICENSE`.
 
 No game code or assets are included. Not affiliated with Rockstar Games or Take-Two Interactive.

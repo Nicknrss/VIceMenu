@@ -56,7 +56,7 @@ endforeach()
 foreach(pair "VIceMenu.txt|LICENSE" "ViceHook.txt|third_party/vicehook/LICENSE"
              "MinHook.txt|third_party/vicehook/LICENSE-minhook.txt" "NativeDB.md|third_party/vicehook/NOTICE.md"
              "gta6-hash-database.txt|third_party/gta6-hash-database-LICENSE"
-             "HonorEditor.txt|third_party/honor-editor-LICENSE" "LeonidaMap.txt|third_party/leonida-map-LICENSE")
+             "BogdyMenu.txt|third_party/bogdy-menu-LICENSE" "HonorEditor.txt|third_party/honor-editor-LICENSE" "LeonidaMap.txt|third_party/leonida-map-LICENSE")
   string(REPLACE "|" ";" pair ${pair})
   list(GET pair 0 name)
   list(GET pair 1 source)

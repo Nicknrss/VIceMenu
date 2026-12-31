@@ -37,11 +37,12 @@ A 0.1.0 foi aberta no jogo pelo usuário (Vodka Continued AMD, ViceHook 0.3.5): 
 - **0.5.0, a partir do que o usuário viu no jogo com a 0.2.0:**
   - **Teleporte debaixo da terra:** a espera era a 300 m, longe demais para o chão carregar. Agora é perto do solo, a busca acha a superfície mais alta (telhado, ponte, rua, água) e, se ele atravessar o chão logo depois, volta para cima. Opção nova: chegar de 0 a 100 m acima.
   - **Honra na hora:** escolher na lista e apertar Enter, nota de -100 a 10, linha "Agora" e trava separada, como na 3.7.1.
-  - O usuário autorizou consultar o teleporte e a honra do menu antigo. Serviram para entender o comportamento; o código foi escrito aqui. Falta confirmar os dois no jogo.
+  - O usuário autorizou consultar o teleporte e a honra do menu antigo. O código foi escrito aqui, mas segue o método dele.
+- **0.5.1:** a pedido do usuário, teleporte e honra funcionam como na 3.7.1 (mesmas alturas, tempos e notas), com crédito ao Bogdy Menu e ao Kerosene. O log diz onde cada teleporte chegou. Falta confirmar os dois no jogo.
 
 ## Próximos passos
 
-1. **Testar no jogo, com o usuário.** Primeiro: o teleporte (prédio, rua, morro, mar, dentro de um carro) e a honra da 0.5.0. Depois: a troca de personagem (era o defeito visto) e a volta. Depois: rastreador, honra, dinheiro, altura do chão no teleporte, peças de carroceria, visuais, animações e celular.
+1. **Testar no jogo, com o usuário.** Primeiro: o teleporte (prédio, rua, morro, mar, dentro de um carro) e a honra da 0.5.1. Depois: a troca de personagem (era o defeito visto) e a volta. Depois: rastreador, honra, dinheiro, altura do chão no teleporte, peças de carroceria, visuais, animações e celular.
 2. VIce Codex ler o `live.json` (outro repositório).
 3. Lugares do guia nos outros idiomas; idiomas italiano, holandês, polonês, árabe, japonês e coreano.
 

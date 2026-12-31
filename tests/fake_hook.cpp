@@ -38,6 +38,7 @@ bool g_invincible, g_waypoint;
 Vector3 g_place;
 ULONGLONG g_groundAt;
 bool g_noGround;
+int g_water;
 int64_t g_wallet = 150;
 std::map<uint64_t, std::vector<uint32_t>> g_parts;
 std::map<uint64_t, bool> g_objects;
@@ -97,6 +98,8 @@ VH_API uint64_t* nativeCall() {
         case 0x37B27ED0E86B4B03ull: if (found != g_world.end()) found->second.visible = g_args[2] != 0; break;
         case 0x294E68AB82610485ull: if (found != g_world.end()) found->second.frozen = g_args[2] != 0; break;
         case 0xDBC5FD94E329B1B7ull: answer(g_honor[first]); break;                       // honra
+        case 0x6FD083FFCF8D1155ull: g_result[0] = g_honor[first] > -11 ? 7 : g_honor[first] > -41 ? 5 : g_honor[first] > -71 ? 4 : 2; break;
+        case 0x5D9D3FC0230C96F5ull: *reinterpret_cast<float*>(g_args[2]) = static_cast<float>(g_water); g_result[0] = g_water != 0; break;
         case 0x4FA3A918D3A62600ull: g_honor[first] = asFloat(g_args[1]); break;
         case 0x8E7E5529D775CC9Full: g_result[0] = g_breaks[first]; break;
         case 0xB99BA0E3611EFFBBull: g_breaks[first] = g_args[1]; break;
@@ -219,7 +222,7 @@ VH_API BOOL vehicleHandlingSet(Vehicle, uint32_t field, float value) {
 }
 VH_API void vehicleHandlingReset(Vehicle) { g_topSpeed = 100; }
 VH_API BOOL giveWeapon(Ped, uint32_t) { return g_weapons++, TRUE; }
-VH_API BOOL nativeExists(uint64_t) { return FALSE; }
+VH_API BOOL nativeExists(uint64_t id) { return id == 0x6FD083FFCF8D1155ull; }
 VH_API void keyboardHandlerRegister(KeyboardHandler handler) { g_handlers.push_back(handler); }
 VH_API void keyboardHandlerUnregister(KeyboardHandler handler) {
     for (size_t i = g_handlers.size(); i-- > 0;)
@@ -288,6 +291,7 @@ extern "C" __declspec(dllexport) void simSet(int what, int value) {
     if (what == kSimWaypoint) g_waypoint = value != 0;
     if (what == kSimStars) g_wanted = value;
     if (what == kSimHeight) g_place.z = static_cast<float>(value);
+    if (what == kSimWater) g_water = value;
     if (what == kSimNoGround) g_noGround = value != 0;
     if (what == kSimBreaksJason) g_breaks[0x257e5bac] = value;
     if (what == kSimShooting) g_shooting = value != 0;

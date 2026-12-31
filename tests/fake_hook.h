@@ -14,5 +14,5 @@ using SimSet = void (*)(int what, int value);
 using SimGet = int (*)(int what);
 enum SimFlag { kSimRefuse, kSimStorySwap, kSimSeat, kSimWaypoint, kSimStars, kSimMaxStars, kSimHonorJason, kSimHonorLucia,
                kSimInvincible, kSimWallet, kSimTrackersOff, kSimWeapons, kSimHeight,
-               kSimParts, kSimPaint, kSimObjects, kSimPeopleShown, kSimExplosions, kSimShooting, kSimGravity, kSimSavesHeld, kSimWorn, kSimPlateLength, kSimTopSpeed, kSimNoGround, kSimBreaksJason };
+               kSimParts, kSimPaint, kSimObjects, kSimPeopleShown, kSimExplosions, kSimShooting, kSimGravity, kSimSavesHeld, kSimWorn, kSimPlateLength, kSimTopSpeed, kSimNoGround, kSimBreaksJason, kSimWater };
 using SimHasText = BOOL (*)(const char* utf8);

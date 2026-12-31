@@ -1,6 +1,6 @@
 # VIceMenu: instruções para o Claude Code
 
-O VIceMenu é o menu dentro do jogo do VIceStation: um plugin C++ (`VIceMenu.asi`) que roda sobre o ViceHook em todos os ports. Este repositório é o menu **novo, escrito do zero, com código próprio**. Autor: Nicknrss.
+O VIceMenu é o menu dentro do jogo do VIceStation: um plugin C++ (`VIceMenu.asi`) que roda sobre o ViceHook em todos os ports. Este repositório é o menu **novo, com código próprio** e, no teleporte e na honra, partes adaptadas do Bogdy Menu, com crédito. Autor: Nicknrss.
 
 Responda sempre em português, com acentuação correta. Leia nesta ordem antes de programar:
 
@@ -11,8 +11,8 @@ Responda sempre em português, com acentuação correta. Leia nesta ordem antes 
 
 ## Regras que não mudam
 
-- **Código próprio de verdade.** Não abra, copie, traduza nem adapte o código, os textos, as listas ou as imagens de `N:\VIceStation\_native\bogdy-menu`, do Bogdy Menu, do Kerosene ou do Z-ROX. Também não use `assets/vicemenu` do VIceStation (exceto o `ViceHook.dll`, já copiado aqui) nem o `vicemenu.patch`. É isso que permite não dar crédito ao Bogdy: se um trecho dele entrar, a licença MIT volta a exigir o aviso.
-- **O que é de terceiros e fica com crédito:** ViceHook (MIT), MinHook dentro dele (BSD 2-Clause) e a NativeDB em `natives.h` (CC BY 4.0). Avisos em `third_party/vicehook`; vão junto no pacote.
+- **Bogdy Menu: pode consultar e adaptar, sempre com crédito** (decisão do usuário em 2026-12-31). Vale para o código de `N:\VIceStation\_native\bogdy-menu`, que é MIT e vem do Kerosene. Cada parte adaptada é dita no topo do arquivo, em "Sobre" e no README, e a licença vai no pacote (`third_party/bogdy-menu-LICENSE`). O visual, os textos, as listas e as imagens continuam nossos. Antes de usar uma parte que veio de outro projeto, confira a origem e a licença dela.
+- **O que é de terceiros e fica com crédito:** Bogdy Menu e Kerosene (MIT), ViceHook (MIT), MinHook dentro dele (BSD 2-Clause) e a NativeDB em `natives.h` (CC BY 4.0). Avisos em `third_party/vicehook`; vão junto no pacote.
 - **Sem Z-ROX** e sem nada derivado dele.
 - **Só modo história.** Nada que toque no online.
 - Não extrair arquivos `.rpf` do jogo nem colocar arquivos do jogo no repositório.

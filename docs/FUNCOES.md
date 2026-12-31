@@ -6,14 +6,14 @@ Descrição do que o menu precisa fazer, não de como outro menu faz. Marque o q
 
 - [ ] **Jogador:** invencível, vida, colete, fôlego, velocidade, super pulo, invisível. *Prontos, sem teste no jogo; também vida máxima, derrubar com um golpe, super soco, campo de força e pancada no chão. O colete é uma roupa do guarda-roupa.*
 - [ ] **Procurado:** tirar, definir e travar o nível. *Pronto, sem teste no jogo; também "nunca procurado", ser ignorado e sem patrulhas.*
-- [ ] **Honra:** o perfil criminal do Jason e o da Lucia, cada um com o seu: nota exata ou nível preso. *Pronto, sem teste no jogo.*
+- [ ] **Honra:** o perfil criminal do Jason e o da Lucia, cada um com o seu: nota exata, perfil na hora e trava. *Pronto, sem teste no jogo.*
 - [ ] **Dinheiro:** somar, definir e travar (marcado como experimental). *Pronto, sem teste no jogo.*
 - [ ] **Veículos:** lista por categoria com busca, criar, consertar, travar dano, desvirar, limpar. *Pronto, sem teste no jogo: 280 modelos em 16 tipos e criar pelo nome, sem rastreador, potência, impulso, placa, velocidade máxima, aderência, freios, combustível, pulo, portas, sirene, motor, pneus, ejetar, explodir e remover.*
 - [ ] **Veículo especial:** modelos blindados e predefinições de fábrica. *Blindados prontos, sem teste no jogo; faltam as predefinições de fábrica.*
 - [ ] **Oficina:** pintura, rodas, peças, desempenho. *Pronto, sem teste no jogo: cinco cores e cor própria, 3.962 peças de carroceria, 475 rodas, película, neon, motor, câmbio, altura, nitro, blindagem. Volta às peças de antes.*
 - [ ] **Veículos salvos.** *Pronto, sem teste no jogo.*
 - [ ] **Armas:** dar, tirar, munição, sem recarga, conjuntos salvos. *Pronto, sem teste no jogo. Tirar armas é a parte mais incerta: a native foi vista funcionando com outro item.*
-- [ ] **Teleporte:** ponto marcado, lugares conhecidos, lugares salvos. *Pronto, sem teste no jogo: 35 lugares conhecidos, 306 cidades e postos, os 7.791 do guia do VIce Codex e "meus momentos".*
+- [ ] **Teleporte:** ponto marcado, lugares conhecidos, lugares salvos. *Pronto, sem teste no jogo: 35 lugares conhecidos, 306 cidades e postos, os 7.791 do guia do VIce Codex e "meus momentos". Chega em cima do que houver no ponto, ou de 0 a 100 m acima.*
 - [ ] **Mundo:** hora, parar o tempo, clima, trânsito, pedestres. *Pronto, sem teste no jogo; também a velocidade do jogo.*
 - [ ] **Música:** estação tocando e pular a faixa, no carro e a pé. *Pronto, sem teste no jogo; também escolher entre as 24.*
 - [ ] **Configurações:** atalho, teclas, idioma, tema, tamanho e posição. *Pronto, sem teste no jogo.*

@@ -356,9 +356,16 @@ int wmain(int argc, wchar_t** argv) {
     use("Ir al lugar marcado");
     run(900);
     CHECK_EQ(get(kSimHeight), 48);
+    set(kSimWater, 60);  // um lago: na superfície, e não no fundo
+    tap(VK_RETURN);
+    run(900);
+    CHECK_EQ(get(kSimHeight), 65);
+    set(kSimWater, 0);
+    tap(VK_RETURN);
+    run(900);
     set(kSimNoGround, 1);  // fora do mapa: de volta a onde estava
     tap(VK_RETURN);
-    run(13500);
+    run(11200);
     CHECK_EQ(get(kSimHeight), 48);
     CHECK(hasText("No había suelo"));
     set(kSimNoGround, 0);
